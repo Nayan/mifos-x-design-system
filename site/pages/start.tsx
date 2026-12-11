@@ -192,7 +192,7 @@ import { formatMoney } from '@mifos/kasturi/format';  // no React; safe on a ser
 
 export function Install() {
   return (
-    <Page title="Install" summary="Kasturi installs from a GitHub release, already built. It needs React 19.">
+    <Page title="Install" summary="Kasturi installs from a GitHub release, already built. It needs Node 22.18 or newer and React 19.">
       <Prose>
         <h2 id="add-it-to-an-app">Add it to an app</h2>
       </Prose>

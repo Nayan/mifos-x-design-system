@@ -74,7 +74,7 @@ The same loan account for a tenant in the Emirates, dark and dense. No screen co
 
 ## Quick start
 
-Kasturi installs from a GitHub release. The file is already built: nothing compiles on your machine, and install scripts can stay off. It needs React 19.
+Kasturi installs from a GitHub release. The file is already built: nothing compiles on your machine, and install scripts can stay off. It needs Node 22.18 or newer and React 19.
 
 ```bash
 npm install https://github.com/Nayan/kasturi-design-system/releases/download/v0.2.0/mifos-kasturi-0.2.0.tgz react react-dom
@@ -339,7 +339,7 @@ One fictional institution throughout: **Tamarind Community Bank**, a multi-count
 4. On an Astryx bump it always stops first on a stale `dist/`: the built theme files carry the Astryx version in their header. Run `npm run build`, read `git diff dist/`, commit. Version lines only means no token moved; anything else is a change to look at.
 5. If the type-check then names a file, Astryx changed a prop or token that file uses. Fix it there.
 6. Run `npm run build:preview` and look at the cards and templates in light and dark.
-7. Release: set `version` in `package.json`, move the `Unreleased` notes in `CHANGELOG.md` under a `## X.Y.Z · DD Mon YYYY` heading, merge, then push the tag `vX.Y.Z`. The `release` workflow runs the checks, builds the package and attaches it to a GitHub release. Apps move by changing the release URL in their `package.json`.
+7. Release: run `npm version X.Y.Z --no-git-tag-version`, change the release URL in Quick start and on the site's Install page to the new version, move the `Unreleased` notes in `CHANGELOG.md` under a `## X.Y.Z · DD Mon YYYY` heading, merge, then push the tag `vX.Y.Z` straight away. `npm run test:pack` fails on the pull request if the URL or the heading does not match the version. The `release` workflow runs the checks, builds the package and attaches it to a GitHub release. Apps move by changing the release URL in their `package.json`.
 
 **The site.** `.github/workflows/pages.yml` builds `_site/` and deploys it to GitHub Pages on every push to `main`. The repository's Pages source must be set to "GitHub Actions" once.
 

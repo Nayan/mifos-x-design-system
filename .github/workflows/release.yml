@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The release token is passed to the last step only; nothing before it can push.
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 26
@@ -28,7 +31,9 @@ jobs:
         run: |
           awk -v v="$VERSION" '$0 ~ "^## " v " " {on=1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
           test -s notes.md || { echo "CHANGELOG.md has no section for $VERSION"; exit 1; }
-          printf '\nSHA-256 of `mifos-kasturi-%s.tgz`: `%s`\n' "$VERSION" "$(shasum -a 256 "mifos-kasturi-$VERSION.tgz" | cut -d' ' -f1)" >> notes.md
+          SHA=$(sha256sum "mifos-kasturi-$VERSION.tgz" | cut -d' ' -f1)
+          test -n "$SHA" || { echo "No checksum for mifos-kasturi-$VERSION.tgz"; exit 1; }
+          printf '\nSHA-256 of `mifos-kasturi-%s.tgz`: `%s`\n' "$VERSION" "$SHA" >> notes.md
       - run: gh release create "$GITHUB_REF_NAME" "mifos-kasturi-$VERSION.tgz" --title "Kasturi $VERSION" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
