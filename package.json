@@ -72,6 +72,7 @@
     "build:lib": "tsc -p tsconfig.build.json",
     "build:site": "npm run build:preview && node site/build.mjs",
     "check:site": "node site/build.mjs --check",
+    "test:pack": "node test/pack.mjs",
     "prepare": "npm run build:lib"
   },
   "dependencies": {
