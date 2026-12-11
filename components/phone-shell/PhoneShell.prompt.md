@@ -1,7 +1,7 @@
 A screen for someone holding a phone sits in PhoneShell: a client's self-service, a field officer's round. Staff screens at a desk stay on AppShell.
 
 ```jsx
-import { PhoneShell, Section, AccountBalance, Button } from 'kasturi-design-system';
+import { PhoneShell, Section, AccountBalance, Button } from '@mifos/kasturi';
 <PhoneShell tenant={{ locale: 'en-KE', currency: 'KES', timeZone: 'Africa/Nairobi' }} institution={{ name: 'Tamarind Community Bank', mark: 'TC' }}
   title="Jamii Savings" subtitle="SA-0042-118736" back={{ label: 'Back to home', href: '/' }}
   tabs={[{ id: 'home', label: 'Home', icon: 'kasturi:house', href: '/' }, { id: 'accounts', label: 'Accounts', icon: 'kasturi:wallet', href: '/accounts' },

@@ -12,8 +12,8 @@ import { useState } from 'react';
 import { Banner } from '@astryxdesign/core/Banner';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { TextArea } from '@astryxdesign/core/TextArea';
-import { AuditTrailRow, Button, Section, StatusChip, useTenant } from 'kasturi-design-system';
-import { formatMoney } from 'kasturi-design-system/format';
+import { AuditTrailRow, Button, Section, StatusChip, useTenant } from '@mifos/kasturi';
+import { formatMoney } from '@mifos/kasturi/format';
 
 type Decision = 'pending' | 'approved' | 'returned';
 

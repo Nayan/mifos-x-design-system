@@ -13,8 +13,8 @@ import { Layout, LayoutContent } from '@astryxdesign/core/Layout';
 import { List, ListItem } from '@astryxdesign/core/List';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
 import { VStack } from '@astryxdesign/core/Stack';
-import { AgeingIndicator, AuditTrailRow, Money, Section, useTenant } from 'kasturi-design-system';
-import { formatDate, formatRate } from 'kasturi-design-system/format';
+import { AgeingIndicator, AuditTrailRow, Money, Section, useTenant } from '@mifos/kasturi';
+import { formatDate, formatRate } from '@mifos/kasturi/format';
 import { LOANS } from '../data.ts';
 import type { Loan } from '../data.ts';
 

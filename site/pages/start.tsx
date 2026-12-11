@@ -166,14 +166,14 @@ const INSTALL = `npm install github:Nayan/kasturi-design-system#<tag-or-commit> 
 const SETUP = `// Once, at the top of the app. Keep the six stylesheets in this order.
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import 'kasturi-design-system/theme.css';
-import 'kasturi-design-system/fonts.css';
-import 'kasturi-design-system/kasturi.css';
-import 'kasturi-design-system/components.css';
+import '@mifos/kasturi/theme.css';
+import '@mifos/kasturi/fonts.css';
+import '@mifos/kasturi/kasturi.css';
+import '@mifos/kasturi/components.css';
 
 import { Theme } from '@astryxdesign/core/theme';
-import { kasturiTheme } from 'kasturi-design-system/theme';
-import { TenantProvider } from 'kasturi-design-system';
+import { kasturiTheme } from '@mifos/kasturi/theme';
+import { TenantProvider } from '@mifos/kasturi';
 
 export function Root({ children }) {
   return (
@@ -182,9 +182,9 @@ export function Root({ children }) {
     </Theme>
   );
 }`;
-const FIRST_SCREEN = `import { AppShell, KpiTile, LedgerTable, Money, Section } from 'kasturi-design-system';
+const FIRST_SCREEN = `import { AppShell, KpiTile, LedgerTable, Money, Section } from '@mifos/kasturi';
 import { Dialog } from '@astryxdesign/core/Dialog';          // Astryx parts come straight from Astryx
-import { formatMoney } from 'kasturi-design-system/format';  // no React; safe on a server
+import { formatMoney } from '@mifos/kasturi/format';  // no React; safe on a server
 
 <Section title="Transactions" count={rows.length} asOf={asOf}>
   <LedgerTable columns={columns} rows={rows} totals={totals} />
@@ -213,9 +213,9 @@ export function Install() {
         <table>
           <thead><tr><th scope="col">Import</th><th scope="col">What it holds</th></tr></thead>
           <tbody>
-            <tr><td><code>kasturi-design-system</code></td><td>The components: Money, LedgerTable, AppShell and the rest.</td></tr>
-            <tr><td><code>kasturi-design-system/format</code></td><td>Formatters and tenant settings. No React, so they run on a server.</td></tr>
-            <tr><td><code>kasturi-design-system/theme</code></td><td>The Astryx theme object for <code>&lt;Theme&gt;</code>.</td></tr>
+            <tr><td><code>@mifos/kasturi</code></td><td>The components: Money, LedgerTable, AppShell and the rest.</td></tr>
+            <tr><td><code>@mifos/kasturi/format</code></td><td>Formatters and tenant settings. No React, so they run on a server.</td></tr>
+            <tr><td><code>@mifos/kasturi/theme</code></td><td>The Astryx theme object for <code>&lt;Theme&gt;</code>.</td></tr>
             <tr><td><code>/theme.css</code> · <code>/fonts.css</code> · <code>/kasturi.css</code> · <code>/components.css</code></td><td>The four Kasturi stylesheets.</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@ const MIFOS = `// Mifos X: the three values are already in the session.
 const MODES = `<Theme theme={kasturiTheme} mode="dark">…</Theme>     // light · dark
 <div data-density="dense">…</div>                     // rows 36px, small controls: for data-heavy screens
 <Money amount={1200} currency="USD" />                // one figure in another currency; everything else stays`;
-const SERVER = `import { formatMoney, formatDate, parseAmount } from 'kasturi-design-system/format';
+const SERVER = `import { formatMoney, formatDate, parseAmount } from '@mifos/kasturi/format';
 
 formatMoney(-1234567.5, { locale: 'fr-SN', currency: 'XOF' })?.text   // −1 234 568 F CFA
 formatDate('2026-10-07', { locale: 'es-MX', timeZone: 'America/Mexico_City' })

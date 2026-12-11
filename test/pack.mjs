@@ -78,7 +78,7 @@ const badOption: MoneyOptions = { scale: 'wrong' };
 const badProp = <Money amount={1} scale="wrong" />;
 void badOption; void badProp;
 
-process.stdout.write(renderToStaticMarkup(
+console.log(renderToStaticMarkup(
   <Theme theme={kasturiTheme}>
     <TenantProvider locale="en-KE" currency="KES" timeZone="Africa/Nairobi"><Money amount={1234.5} /></TenantProvider>
   </Theme>,

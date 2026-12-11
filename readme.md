@@ -61,7 +61,7 @@ Kasturi is a theme and a layer, not a fork. Astryx is Meta's open-source React d
 | **22 screens** | For staff, at a desk: Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account. For a client, on a phone: Home · Account · Transfer · Loan · Loan application · Repayment · Foreclosure. For a field officer, on a phone: Today · Collection sheet · Client visit · Repayment |
 | **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://nayan.github.io/kasturi-design-system/?p=table-view). |
 | **Foundations** | 29 guideline cards: colour, type, space, motion, figure grammar, direction, terminology. |
-| **Formatters** | `kasturi-design-system/format`: money, dates, rates, amounts in words, amount parsing. No React, so they run on a server. |
+| **Formatters** | `@mifos/kasturi/format`: money, dates, rates, amounts in words, amount parsing. No React, so they run on a server. |
 | **For agents** | `SKILL.md` and one usage note per component (`components/*/*.prompt.md`). |
 
 | Loan account | Portfolio dashboard | Teller till |
@@ -85,15 +85,15 @@ The install builds the components (`dist/lib/`) on your machine, so lifecycle sc
 ```tsx
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import 'kasturi-design-system/theme.css';
-import 'kasturi-design-system/fonts.css';
-import 'kasturi-design-system/kasturi.css';
-import 'kasturi-design-system/components.css';
+import '@mifos/kasturi/theme.css';
+import '@mifos/kasturi/fonts.css';
+import '@mifos/kasturi/kasturi.css';
+import '@mifos/kasturi/components.css';
 
 import { Theme } from '@astryxdesign/core/theme';
-import { kasturiTheme } from 'kasturi-design-system/theme';
-import { TenantProvider, AppShell, Money } from 'kasturi-design-system';
-import { formatMoney } from 'kasturi-design-system/format';   // no React; safe on a server
+import { kasturiTheme } from '@mifos/kasturi/theme';
+import { TenantProvider, AppShell, Money } from '@mifos/kasturi';
+import { formatMoney } from '@mifos/kasturi/format';   // no React; safe on a server
 
 <Theme theme={kasturiTheme} mode="light">
   <TenantProvider locale="en-KE" currency="KES" timeZone="Africa/Nairobi">…</TenantProvider>
@@ -105,7 +105,7 @@ import { formatMoney } from 'kasturi-design-system/format';   // no React; safe 
 - Your bundler has to follow CSS `@import`s into `node_modules` and copy font files. Vite, webpack and esbuild all do.
 - Dark mode: `mode="dark"` on `<Theme>`, or `data-theme="dark"` on any ancestor. Dense: `data-density="dense"` on the screen root. Touch, for a phone: `PhoneShell` sets `data-density="touch"` itself, and so does `AppShell` when it is narrower than 640px.
 
-**Entry points:** `kasturi-design-system` (components) · `/format` (formatters and tenant settings) · `/theme` (the Astryx theme object) · `/theme.css` · `/fonts.css` · `/kasturi.css` · `/components.css`.
+**Entry points:** `@mifos/kasturi` (components) · `/format` (formatters and tenant settings) · `/theme` (the Astryx theme object) · `/theme.css` · `/fonts.css` · `/kasturi.css` · `/components.css`.
 
 To start from a finished screen, copy one of the twenty-two in `templates/`: each is one `.tsx` file, on `AppShell` for staff or on `PhoneShell` for a phone.
 

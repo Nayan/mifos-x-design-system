@@ -132,7 +132,7 @@ export interface BlockProps {
 }
 /** One component: heading, where to import it from, a note, then its demos. */
 export function Block({ title, from, path, names, card, note, children }: BlockProps) {
-  const source = from === 'kasturi' ? `'kasturi-design-system${path ? `/${path}` : ''}'` : `'@astryxdesign/core/${path ?? title}'`;
+  const source = from === 'kasturi' ? `'@mifos/kasturi${path ? `/${path}` : ''}'` : `'@astryxdesign/core/${path ?? title}'`;
   return (
     <section className="site-block">
       <Heading level={2} id={slug(title)}>{title}</Heading>

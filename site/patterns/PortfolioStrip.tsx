@@ -8,7 +8,7 @@
 
 /* Pattern: headline figures. One square section, tiles divided by hairlines (not floating cards), every tile with its
  * basis and as-of; the ageing bar underneath shows where the book stands. */
-import { AgeingIndicator, KpiTile, Section } from 'kasturi-design-system';
+import { AgeingIndicator, KpiTile, Section } from '@mifos/kasturi';
 import { AS_OF } from '../data.ts';
 
 const provenance = { source: 'Loan ledger', record: 'GL-1201', formula: 'Σ principal outstanding, all active accounts', computedAt: AS_OF };

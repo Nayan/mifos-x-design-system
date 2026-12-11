@@ -1,7 +1,7 @@
 Use MoneyInput for every amount a person types: disbursal, waiver, refund, limit change.
 
 ```jsx
-import { MoneyInput } from 'kasturi-design-system';
+import { MoneyInput } from '@mifos/kasturi';
 <MoneyInput label="Disbursal amount" value={amt} onChange={setAmt} max={1500000} maxLabel="sanctioned limit" isRequired />
 ```
 

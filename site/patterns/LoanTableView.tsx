@@ -16,8 +16,8 @@ import { paginateData, Table, TableSelectionToolbar, useTablePagination, useTabl
 import type { TableColumn } from '@astryxdesign/core/Table';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { useToast } from '@astryxdesign/core/Toast';
-import { AgeingIndicator, Button, Money, Section, useTenant } from 'kasturi-design-system';
-import { formatDate, formatMoney, formatRate } from 'kasturi-design-system/format';
+import { AgeingIndicator, Button, Money, Section, useTenant } from '@mifos/kasturi';
+import { formatDate, formatMoney, formatRate } from '@mifos/kasturi/format';
 import { AS_OF, LOANS, PRODUCTS } from '../data.ts';
 import type { Loan } from '../data.ts';
 

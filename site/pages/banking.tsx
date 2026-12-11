@@ -7,7 +7,7 @@
  */
 
 /* Banking modules: Kasturi's larger parts. Each one is a piece of a core banking screen with its rules built in. */
-import { AccountBalance, AgeingIndicator, AgentStatus, DepositTerm, KpiTile, PostingRun, TillSummary } from 'kasturi-design-system';
+import { AccountBalance, AgeingIndicator, AgentStatus, DepositTerm, KpiTile, PostingRun, TillSummary } from '@mifos/kasturi';
 import { AS_OF, BUSINESS_DATE } from '../data.ts';
 import { Block, Demo, Frame, Page, State } from '../kit.tsx';
 import { PortfolioStrip } from '../patterns/PortfolioStrip.tsx';

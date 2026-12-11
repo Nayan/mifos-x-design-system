@@ -1,7 +1,7 @@
 Use Button for every action. The label says what happens and to how much.
 
 ```jsx
-import { Button } from 'kasturi-design-system';
+import { Button } from '@mifos/kasturi';
 <Button variant="primary" icon={<Icon icon="kasturi:banknote" />} label="Deposit Ksh 18,450.00" />
 <Button variant="primary" isLoading busyLabel="Posting…" label="Post Ksh 4,860.00" />
 <Button isDisabled disabledReason="Till is closed. Open the till to take cash." label="Withdraw" />

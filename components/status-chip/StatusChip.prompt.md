@@ -1,7 +1,7 @@
 Use StatusChip for any enumerated state in a row or header; pick the family by meaning, not by colour.
 
 ```jsx
-import { StatusChip } from 'kasturi-design-system';
+import { StatusChip } from '@mifos/kasturi';
 <StatusChip family="status" tone="success" label="Posted" />
 <StatusChip family="status" tone="warning" label="KYC pending" />
 <StatusChip family="direction" tone="debit" />            // − Debit (copper, not red)

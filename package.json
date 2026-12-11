@@ -1,6 +1,6 @@
 {
-  "name": "kasturi-design-system",
-  "version": "0.1.0",
+  "name": "@mifos/kasturi",
+  "version": "0.2.0",
   "private": true,
   "description": "Kasturi: the design system for Mifos X. An Astryx theme plus a financial layer for core banking, lending and deposits: software that moves money.",
   "keywords": [

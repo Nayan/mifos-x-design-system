@@ -1,7 +1,7 @@
 Use PostingRun for any batch that writes money to many accounts: interest posting, charge application, accrual runs.
 
 ```jsx
-import { PostingRun } from 'kasturi-design-system';
+import { PostingRun } from '@mifos/kasturi';
 <PostingRun title="Savings interest" product="6 products" period={{ from: '2026-09-01', to: '2026-09-30' }} state="review"
   accounts={{ total: 18902, done: 18899, exceptions: 3 }} amount={3402118.4} withheld={510317.76}
   stages={[{ label: 'Accrue', detail: 'Daily, 30 days', state: 'done' }, { label: 'Calculate', state: 'done' }, { label: 'Review', detail: '3 exceptions', state: 'current' }, { label: 'Post', state: 'todo' }]}

@@ -1,7 +1,7 @@
 Wrap any headline or derived figure so its source, formula and computed-at are one hover (or focus) away.
 
 ```jsx
-import { CitedFigure } from 'kasturi-design-system';
+import { CitedFigure } from '@mifos/kasturi';
 <CitedFigure source="Loan book snapshot" record="SNAP-20261007-1842" formula="Σ principal outstanding, active loans" computedAt="2026-10-07T15:42:00Z">
   <Money amount={372741856.4} variant="kpi" />
 </CitedFigure>

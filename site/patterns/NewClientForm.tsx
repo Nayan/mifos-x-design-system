@@ -19,7 +19,7 @@ import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { TextInput } from '@astryxdesign/core/TextInput';
 import { useToast } from '@astryxdesign/core/Toast';
 import type { ISODateString } from '@astryxdesign/core/utils';
-import { Button, MoneyInput, Section } from 'kasturi-design-system';
+import { Button, MoneyInput, Section } from '@mifos/kasturi';
 
 const BRANCHES = [{ value: 'KSM-014', label: 'Kisumu Central' }, { value: 'MSA-003', label: 'Mombasa Old Town' }, { value: 'NBO-001', label: 'Nairobi Kimathi Street' }];
 const MINIMUM_DEPOSIT = 500;

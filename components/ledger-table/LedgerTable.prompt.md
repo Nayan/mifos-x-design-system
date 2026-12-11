@@ -1,7 +1,7 @@
 The surface of record for money: use LedgerTable for any list of postings, instalments, payments or balances.
 
 ```jsx
-import { LedgerTable } from 'kasturi-design-system';
+import { LedgerTable } from '@mifos/kasturi';
 <LedgerTable
   caption="Branch ledger, Kisumu Central"
   density="comfortable"
