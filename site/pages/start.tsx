@@ -84,7 +84,7 @@ const Answers = ({ items }: { items: Answer[] }) => (
 
 export function Overview() {
   return (
-    <Page title="Kasturi" summary="A design system for software that moves money: core banking, lending, deposits, teller, collections and accounting. It is the design system for Mifos X: an Astryx theme plus a financial layer, open source under MPL-2.0.">
+    <Page title="Kasturi" summary="A design system for software that moves money: core banking, lending, deposits, teller, collections and accounting. It is the design system for Mifos X apps built in React: an Astryx theme plus a financial layer, open source under MPL-2.0.">
       <ul className="site-stats">
         <li><strong>20</strong> banking components</li>
         <li><strong>170+</strong> Astryx components, themed</li>
@@ -126,7 +126,7 @@ export function Overview() {
       <Prose>
         <h2 id="who-it-is-for">Who it is for</h2>
         <ul>
-          <li><strong>Teams building on Mifos X.</strong> The terms, the seven portals and the screens already match the product.</li>
+          <li><strong>Teams building a React app on Mifos X.</strong> The terms, the seven portals and the screens already match the product.</li>
           <li><strong>Lenders and fintechs</strong> building origination, servicing or collections consoles.</li>
           <li><strong>Banks, SACCOs, microfinance institutions and credit unions</strong> building teller, deposits and back-office screens.</li>
           <li><strong>Products deployed in more than one country.</strong> A new currency, script or direction is a tenant setting, not a redesign.</li>
@@ -162,7 +162,7 @@ export function Overview() {
   );
 }
 
-const INSTALL = `npm install github:Nayan/kasturi-design-system#<tag-or-commit> react react-dom`;
+const INSTALL = `npm install https://github.com/Nayan/kasturi-design-system/releases/download/v0.2.0/mifos-kasturi-0.2.0.tgz react react-dom`;
 const SETUP = `// Once, at the top of the app. Keep the six stylesheets in this order.
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
@@ -192,13 +192,13 @@ import { formatMoney } from '@mifos/kasturi/format';  // no React; safe on a ser
 
 export function Install() {
   return (
-    <Page title="Install" summary="Kasturi installs from its GitHub repository, pinned to a tag or a commit. It needs Node 22.18 or newer and React 19.">
+    <Page title="Install" summary="Kasturi installs from a GitHub release, already built. It needs React 19.">
       <Prose>
         <h2 id="add-it-to-an-app">Add it to an app</h2>
       </Prose>
       <Source code={INSTALL} language="bash" />
       <Prose>
-        <p>The install builds the components on your machine, so lifecycle scripts must be allowed to run. Astryx arrives with Kasturi at the version Kasturi was checked against; do not install another beside it.</p>
+        <p>Nothing compiles on your machine, and install scripts can stay off. Astryx arrives with Kasturi at the version Kasturi was checked against; do not install another beside it. The components are React only; the formatters import no React.</p>
         <h2 id="load-the-theme">Load the theme</h2>
       </Prose>
       <Source code={SETUP} />

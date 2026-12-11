@@ -2,7 +2,7 @@
   "name": "@mifos/kasturi",
   "version": "0.2.0",
   "private": true,
-  "description": "Kasturi: the design system for Mifos X. An Astryx theme plus a financial layer for core banking, lending and deposits: software that moves money.",
+  "description": "Kasturi: the design system for Mifos X apps built in React. An Astryx theme plus a financial layer for core banking, lending and deposits: software that moves money.",
   "keywords": [
     "design-system",
     "react",
