@@ -24,7 +24,7 @@ import { NavContext, SettingsContext } from './kit.tsx';
 import type { Settings } from './kit.tsx';
 import { NAV, PAGES } from './nav.tsx';
 
-const REPO = 'https://github.com/Nayan/kasturi-design-system';
+const REPO = 'https://github.com/openMF/mifos-x-design-system';
 const TENANT_OPTIONS = Object.entries(TENANTS).map(([locale, [currency]]) => ({ value: locale, label: `${locale} · ${currency}` }));
 
 const query = () => new URLSearchParams(location.search);

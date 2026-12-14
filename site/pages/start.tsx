@@ -12,7 +12,7 @@ import { directionOf, formatDate } from '../../src/format/index.ts';
 import { TENANTS } from '../../templates/shared.tsx';
 import { Demo, Page, PageLink, Prose, Source } from '../kit.tsx';
 
-const REPO = 'https://github.com/Nayan/kasturi-design-system';
+const REPO = 'https://github.com/openMF/mifos-x-design-system';
 
 /** One row per tenant: the same three amounts and one date, each written the way that tenant writes it. */
 function TenantProof() {
@@ -162,7 +162,7 @@ export function Overview() {
   );
 }
 
-const INSTALL = `npm install https://github.com/Nayan/kasturi-design-system/releases/download/v0.2.0/mifos-kasturi-0.2.0.tgz react react-dom`;
+const INSTALL = `npm install https://github.com/openMF/mifos-x-design-system/releases/download/v0.2.0/mifos-kasturi-0.2.0.tgz react react-dom`;
 const SETUP = `// Once, at the top of the app. Keep the six stylesheets in this order.
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';

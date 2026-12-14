@@ -28,7 +28,7 @@ const run = (check, cmd, args, cwd = root) => {
 };
 
 // 1. The packed file has the name apps import and the file name the release links to.
-const { version, engines } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const { version, engines, repository } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 run('build', 'npm', ['run', 'build:lib']);
 const [pack] = JSON.parse(run('pack', 'npm', ['pack', '--json', '--ignore-scripts']));
 const tarball = path.join(root, pack.filename);
@@ -43,12 +43,14 @@ for (const need of ['dist/lib/components/index.js', 'dist/lib/components/index.d
 for (const never of ['dist/preview/', 'templates/', 'site/', 'src/components/', 'test/'])
   expect(!packed.some((p) => p.startsWith(never)), 'contents', `${never} must not be in the packed file`);
 
-// 3. The docs name this release. A version bump that forgets the install command, the Node floor or the changelog
-//    heading fails here, on the pull request, and not after the tag is public.
+// 3. The docs name this release, in the repository package.json names. A version bump or a repository move that
+//    forgets the install command, the Node floor or the changelog heading fails here, on the pull request, and not
+//    after the tag is public.
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const nodeFloor = engines?.node?.match(/\d+\.\d+/)?.[0];
+const releaseUrl = `${repository.url.replace(/^git\+/, '').replace(/\.git$/, '')}/releases/download/v${version}/${expected}`;
 for (const doc of ['readme.md', 'site/pages/start.tsx']) {
-  expect(read(doc).includes(`/releases/download/v${version}/${expected}`), 'install command', `${doc} does not install v${version} (${expected})`);
+  expect(read(doc).includes(releaseUrl), 'install command', `${doc} does not install ${releaseUrl}`);
   expect(!nodeFloor || read(doc).includes(`Node ${nodeFloor}`), 'Node floor', `package.json engines asks for Node ${nodeFloor} and ${doc} does not say so`);
 }
 expect(read('CHANGELOG.md').split('\n').some((line) => line.startsWith(`## ${version} `)), 'changelog', `CHANGELOG.md has no "## ${version} ·" heading for the release notes`);

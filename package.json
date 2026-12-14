@@ -17,13 +17,13 @@
     "rtl",
     "components"
   ],
-  "homepage": "https://nayan.github.io/kasturi-design-system/",
+  "homepage": "https://openmf.github.io/mifos-x-design-system/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Nayan/kasturi-design-system.git"
+    "url": "git+https://github.com/openMF/mifos-x-design-system.git"
   },
   "bugs": {
-    "url": "https://github.com/Nayan/kasturi-design-system/issues"
+    "url": "https://github.com/openMF/mifos-x-design-system/issues"
   },
   "license": "MPL-2.0",
   "type": "module",

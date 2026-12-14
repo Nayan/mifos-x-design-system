@@ -2,14 +2,14 @@
 
 # Kasturi
 
-[![check](https://github.com/Nayan/kasturi-design-system/actions/workflows/check.yml/badge.svg)](https://github.com/Nayan/kasturi-design-system/actions/workflows/check.yml)
+[![check](https://github.com/openMF/mifos-x-design-system/actions/workflows/check.yml/badge.svg)](https://github.com/openMF/mifos-x-design-system/actions/workflows/check.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-2D3A8C)](LICENSE)
 
 **A design system for software that moves money.** Core banking, lending, deposits, teller, collections and accounting screens, built from one set of parts. Kasturi is the design system for **Mifos X**: an [Astryx](https://github.com/meta/astryx) theme plus a financial layer for Mifos X apps built in React. It is not the app itself: the Mifos X web app is written in Angular and keeps Angular Material. Open source under MPL-2.0.
 
-**[See it live](https://nayan.github.io/kasturi-design-system/)**: every component, pattern and screen, running, with its code. · [The 22 screens](https://nayan.github.io/kasturi-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
+**[See it live](https://openmf.github.io/mifos-x-design-system/)**: every component, pattern and screen, running, with its code. · [The 22 screens](https://openmf.github.io/mifos-x-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
 
-[![The Kasturi showcase site: the overview page with the same figures written for five tenants](.github/readme/overview.png)](https://nayan.github.io/kasturi-design-system/)
+[![The Kasturi showcase site: the overview page with the same figures written for five tenants](.github/readme/overview.png)](https://openmf.github.io/mifos-x-design-system/)
 
 > A general design system gives you a table and a text field. Kasturi gives you a ledger and an amount.
 
@@ -59,25 +59,25 @@ Kasturi is a theme and a layer, not a fork. Astryx is Meta's open-source React d
 | **20 banking components** | `Money` · `MoneyInput` · `CitedFigure` · `AsOfChip` · `StatusChip` · `KpiTile` · `AgeingIndicator` · `LedgerTable` · `AuditTrailRow` · `AgentStatus` · `AccountBalance` · `DepositTerm` · `TillSummary` · `PostingRun` · `Footing` · `AppShell` · `PhoneShell` · `Section` · `Button` · `TenantProvider` |
 | **Astryx, themed** | Every Astryx component (Dialog, Drawer, Table, Selector, DateInput, Toast …) under the Kasturi theme, imported straight from `@astryxdesign/core`. |
 | **22 screens** | For staff, at a desk: Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account. For a client, on a phone: Home · Account · Transfer · Loan · Loan application · Repayment · Foreclosure. For a field officer, on a phone: Today · Collection sheet · Client visit · Repayment |
-| **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://nayan.github.io/kasturi-design-system/?p=table-view). |
+| **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://openmf.github.io/mifos-x-design-system/?p=table-view). |
 | **Foundations** | 29 guideline cards: colour, type, space, motion, figure grammar, direction, terminology. |
 | **Formatters** | `@mifos/kasturi/format`: money, dates, rates, amounts in words, amount parsing. No React, so they run on a server. |
 | **For agents** | `SKILL.md` and one usage note per component (`components/*/*.prompt.md`). |
 
 | Loan account | Portfolio dashboard | Teller till |
 |---|---|---|
-| [![Loan account screen](.github/readme/loan-account.png)](https://nayan.github.io/kasturi-design-system/templates/loan-account/index.html) | [![Portfolio dashboard screen](.github/readme/portfolio-dashboard.png)](https://nayan.github.io/kasturi-design-system/templates/portfolio-dashboard/index.html) | [![Teller till screen](.github/readme/teller-till.png)](https://nayan.github.io/kasturi-design-system/templates/teller-till/index.html) |
+| [![Loan account screen](.github/readme/loan-account.png)](https://openmf.github.io/mifos-x-design-system/templates/loan-account/index.html) | [![Portfolio dashboard screen](.github/readme/portfolio-dashboard.png)](https://openmf.github.io/mifos-x-design-system/templates/portfolio-dashboard/index.html) | [![Teller till screen](.github/readme/teller-till.png)](https://openmf.github.io/mifos-x-design-system/templates/teller-till/index.html) |
 
 The same loan account for a tenant in the Emirates, dark and dense. No screen code changed; the tenant did.
 
-[![Loan account in Arabic, right to left, dark theme, dense rows](.github/readme/loan-account-ar.png)](https://nayan.github.io/kasturi-design-system/templates/loan-account/index.html?theme=dark&density=dense&locale=ar-AE)
+[![Loan account in Arabic, right to left, dark theme, dense rows](.github/readme/loan-account-ar.png)](https://openmf.github.io/mifos-x-design-system/templates/loan-account/index.html?theme=dark&density=dense&locale=ar-AE)
 
 ## Quick start
 
 Kasturi installs from a GitHub release. The file is already built: nothing compiles on your machine, and install scripts can stay off. It needs Node 22.18 or newer and React 19.
 
 ```bash
-npm install https://github.com/Nayan/kasturi-design-system/releases/download/v0.2.0/mifos-kasturi-0.2.0.tgz react react-dom
+npm install https://github.com/openMF/mifos-x-design-system/releases/download/v0.2.0/mifos-kasturi-0.2.0.tgz react react-dom
 ```
 
 Your `package.json` pins that exact file and `package-lock.json` records its checksum. To move to a newer release, change the URL.

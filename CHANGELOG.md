@@ -11,6 +11,7 @@ Nothing yet.
 ### Breaking
 - **The package is now `@mifos/kasturi`.** Change every import from `kasturi-design-system` to `@mifos/kasturi`. The entry points are the same.
 - **Install the release file, not the git repository.** See Quick start in the readme. The file is prebuilt, so install scripts are no longer needed.
+- **New home.** The repository is `openMF/mifos-x-design-system` and the site is https://openmf.github.io/mifos-x-design-system/. Old links to the repository redirect; old links to the site do not.
 
 ### Added and changed
 
