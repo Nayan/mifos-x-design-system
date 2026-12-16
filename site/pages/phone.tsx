@@ -9,8 +9,8 @@
 /* Phone: what Kasturi adds for someone holding a phone. A shell, a density, a table that stacks, a sum that still foots. */
 import { useContext } from 'react';
 import { TextInput } from '@astryxdesign/core/TextInput';
-import { Button, Footing, FootingRow, LedgerTable, Money, MoneyInput } from 'kasturi-design-system';
-import type { LedgerColumn, LedgerRow } from 'kasturi-design-system';
+import { Button, Footing, FootingRow, LedgerTable, Money, MoneyInput } from '@mifos/kasturi';
+import type { LedgerColumn, LedgerRow } from '@mifos/kasturi';
 import { Block, Demo, Frame, Page, PageLink, SettingsContext } from '../kit.tsx';
 
 const COLUMNS: LedgerColumn[] = [

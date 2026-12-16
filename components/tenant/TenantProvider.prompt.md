@@ -1,7 +1,7 @@
 Use `TenantProvider` (or `KasturiTenant.apply()` once per page) to give every Kasturi figure its currency, locale, zone, digits and direction. Never hard-code a currency or locale in a component call; pass `currency` only when a figure differs from the tenant default (a USD account in a KES tenant).
 
 ```jsx
-import { TenantProvider } from 'kasturi-design-system';
+import { TenantProvider } from '@mifos/kasturi';
 <TenantProvider locale="fr-SN" currency="XOF" timeZone="Africa/Dakar">
   <Money amount={1250000} />            {/* 1 250 000 F CFA */}
   <AsOfChip asOf={iso} />               {/* au 07 oct. 2026 15:42 UTC+0 */}

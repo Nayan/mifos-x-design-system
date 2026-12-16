@@ -1,8 +1,19 @@
 # Changelog
 
-What changed, newest first. Apps pin Kasturi to a tag or a commit, so each entry says what an app has to do.
+What changed, newest first. Apps pin Kasturi to a release, so each entry says what an app has to do.
 
 ## Unreleased
+
+Nothing yet.
+
+## 0.2.0 · 11 Dec 2026 · first release
+
+### Breaking
+- **The package is now `@mifos/kasturi`.** Change every import from `kasturi-design-system` to `@mifos/kasturi`. The entry points are the same.
+- **Install the release file, not the git repository.** See Quick start in the readme. The file is prebuilt, so install scripts are no longer needed.
+- **New home.** The repository is `openMF/mifos-x-design-system` and the site is https://openmf.github.io/mifos-x-design-system/. Old links to the repository redirect; old links to the site do not.
+
+### Added and changed
 
 - **Phone.** Kasturi screens now run at phone width, in a phone browser or an installed web app. Nothing changes for a desk screen.
   - `PhoneShell`: a top bar, the page, one primary action in reach of the thumb, and a tab bar. Built on Astryx AppShell and TopNav.

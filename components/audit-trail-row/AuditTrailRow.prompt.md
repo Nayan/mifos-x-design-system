@@ -1,7 +1,7 @@
 Use AuditTrailRow inside an `<ol>` for any record's history: loan account, mandate, user permissions, agent proposals.
 
 ```jsx
-import { AuditTrailRow } from 'kasturi-design-system';
+import { AuditTrailRow } from '@mifos/kasturi';
 <ol style={{ margin: 0, padding: 0 }}>
   <AuditTrailRow isFirst at="2026-10-07T08:42:00Z" actor={{ name: 'Grace Wambui', role: 'Branch operations manager' }}
     action="approved late-payment interest waiver on" target="LN-0042-104017"

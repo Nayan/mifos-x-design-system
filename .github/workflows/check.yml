@@ -22,3 +22,5 @@ jobs:
       - run: npm ci --ignore-scripts
       # Fails if dist/ is stale against src/theme.ts, or if Astryx renamed a token or prop Kasturi uses.
       - run: npm run check
+      # Packs the package, installs it into an empty app with install scripts off, then imports, type-checks and renders.
+      - run: npm run test:pack

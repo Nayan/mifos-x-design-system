@@ -1,8 +1,8 @@
 {
-  "name": "kasturi-design-system",
-  "version": "0.1.0",
+  "name": "@mifos/kasturi",
+  "version": "0.2.0",
   "private": true,
-  "description": "Kasturi: the design system for Mifos X. An Astryx theme plus a financial layer for core banking, lending and deposits: software that moves money.",
+  "description": "Kasturi: the design system for Mifos X apps built in React. An Astryx theme plus a financial layer for core banking, lending and deposits: software that moves money.",
   "keywords": [
     "design-system",
     "react",
@@ -17,13 +17,13 @@
     "rtl",
     "components"
   ],
-  "homepage": "https://nayan.github.io/kasturi-design-system/",
+  "homepage": "https://openmf.github.io/mifos-x-design-system/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Nayan/kasturi-design-system.git"
+    "url": "git+https://github.com/openMF/mifos-x-design-system.git"
   },
   "bugs": {
-    "url": "https://github.com/Nayan/kasturi-design-system/issues"
+    "url": "https://github.com/openMF/mifos-x-design-system/issues"
   },
   "license": "MPL-2.0",
   "type": "module",
@@ -72,6 +72,7 @@
     "build:lib": "tsc -p tsconfig.build.json",
     "build:site": "npm run build:preview && node site/build.mjs",
     "check:site": "node site/build.mjs --check",
+    "test:pack": "node test/pack.mjs",
     "prepare": "npm run build:lib"
   },
   "dependencies": {

@@ -17,7 +17,7 @@ import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList'
 import { Table, useTableSortable, useTableSortableState } from '@astryxdesign/core/Table';
 import type { TableColumn } from '@astryxdesign/core/Table';
 import { Text } from '@astryxdesign/core/Text';
-import { AgeingIndicator, AuditTrailRow, LedgerTable, Money, Section, StatusChip } from 'kasturi-design-system';
+import { AgeingIndicator, AuditTrailRow, LedgerTable, Money, Section, StatusChip } from '@mifos/kasturi';
 import { AS_OF, AS_OF_STALE, LEDGER_COLUMNS, LEDGER_ROWS, LEDGER_TOTALS, LOANS } from '../data.ts';
 import type { Loan } from '../data.ts';
 import { Block, Demo, Page, useFormat } from '../kit.tsx';

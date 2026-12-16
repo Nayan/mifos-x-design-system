@@ -1,7 +1,7 @@
 Use Footing wherever an amount must visibly add up: a payoff quote, the cost of a loan, what a transfer takes from an account, a settlement.
 
 ```jsx
-import { Footing, FootingRow, Money } from 'kasturi-design-system';
+import { Footing, FootingRow, Money } from '@mifos/kasturi';
 <Footing label="How the amount to close is made up">
   <FootingRow label="Principal outstanding" sub="After 8 of 24 instalments" value={<Money amount={70129.94} />} />
   <FootingRow op="+" label="Interest to today" value={<Money amount={935.07} />} />

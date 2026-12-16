@@ -25,7 +25,7 @@ import { Text } from '@astryxdesign/core/Text';
 import { TextArea } from '@astryxdesign/core/TextArea';
 import { useToast } from '@astryxdesign/core/Toast';
 import { Tooltip } from '@astryxdesign/core/Tooltip';
-import { Button, Money } from 'kasturi-design-system';
+import { Button, Money } from '@mifos/kasturi';
 import { Block, Demo, Page, State, useFormat } from '../kit.tsx';
 
 export function Dialogs() {

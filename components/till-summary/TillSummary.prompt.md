@@ -1,7 +1,7 @@
 Use TillSummary on a cashier's till screen and at till close: expected cash from the day's postings beside the physical count.
 
 ```jsx
-import { TillSummary } from 'kasturi-design-system';
+import { TillSummary } from '@mifos/kasturi';
 <TillSummary opening={150000} cashIn={412850} cashOut={188200} cashInCount={46} cashOutCount={19} limit={500000}
   denominations={[{ value: 1000 }, { value: 500 }, { value: 200 }, { value: 100 }, { value: 50 }, { value: 20, kind: 'coin' as const }, { value: 10, kind: 'coin' as const }].map((d, i) => ({ ...d, count: counts[i] }))}
   onCountChange={(i, n) => setCount(i, n)} />

@@ -13,8 +13,8 @@ import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
 import { MetadataList, MetadataListItem } from '@astryxdesign/core/MetadataList';
 import { HStack, VStack } from '@astryxdesign/core/Stack';
 import { Text } from '@astryxdesign/core/Text';
-import { Button, Money, StatusChip, useTenant } from 'kasturi-design-system';
-import { formatDate, formatMoney } from 'kasturi-design-system/format';
+import { Button, Money, StatusChip, useTenant } from '@mifos/kasturi';
+import { formatDate, formatMoney } from '@mifos/kasturi/format';
 
 const DISBURSAL = { amount: 350000, fee: 5900, payee: 'Achieng Odhiambo', account: 'LN-0042-131002', wallet: '0712 345 678', valueDate: '2026-10-07' };
 

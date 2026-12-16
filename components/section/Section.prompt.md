@@ -1,7 +1,7 @@
 Use Section for every content region on a page: a square surface with a hairline, a header, and an optional as-of.
 
 ```jsx
-import { Section } from 'kasturi-design-system';
+import { Section } from '@mifos/kasturi';
 <Section title="Repayment schedule" description="Monthly, declining balance, 24 instalments" count="5 of 24" asOf={iso} padding={0} actions={[{ label: 'Full schedule', icon: <Icon icon="kasturi:arrow-right" /> }]}>
   <LedgerTable … />
 </Section>

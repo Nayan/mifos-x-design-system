@@ -1,7 +1,7 @@
 Use DepositTerm for a fixed or recurring deposit: where the term stands today, what it earns, what it pays at maturity, and what closing early would pay instead.
 
 ```jsx
-import { DepositTerm } from 'kasturi-design-system';
+import { DepositTerm } from '@mifos/kasturi';
 <DepositTerm kind="fixed" termLabel="12 months" principal={250000} rate={9.5} rateBasis="p.a., compounded quarterly"
   startDate="2026-03-14" maturityDate="2027-03-14" today="2026-10-07" interestToDate={13588.84} maturityAmount={274609.57}
   onMaturity="Renew principal for 12 months at the rate then in force; pay interest to SA-0042-118736"

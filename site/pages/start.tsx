@@ -12,7 +12,7 @@ import { directionOf, formatDate } from '../../src/format/index.ts';
 import { TENANTS } from '../../templates/shared.tsx';
 import { Demo, Page, PageLink, Prose, Source } from '../kit.tsx';
 
-const REPO = 'https://github.com/Nayan/kasturi-design-system';
+const REPO = 'https://github.com/openMF/mifos-x-design-system';
 
 /** One row per tenant: the same three amounts and one date, each written the way that tenant writes it. */
 function TenantProof() {
@@ -84,7 +84,7 @@ const Answers = ({ items }: { items: Answer[] }) => (
 
 export function Overview() {
   return (
-    <Page title="Kasturi" summary="A design system for software that moves money: core banking, lending, deposits, teller, collections and accounting. It is the design system for Mifos X: an Astryx theme plus a financial layer, open source under MPL-2.0.">
+    <Page title="Kasturi" summary="A design system for software that moves money: core banking, lending, deposits, teller, collections and accounting. It is the design system for Mifos X apps built in React: an Astryx theme plus a financial layer, open source under MPL-2.0.">
       <ul className="site-stats">
         <li><strong>20</strong> banking components</li>
         <li><strong>170+</strong> Astryx components, themed</li>
@@ -126,7 +126,7 @@ export function Overview() {
       <Prose>
         <h2 id="who-it-is-for">Who it is for</h2>
         <ul>
-          <li><strong>Teams building on Mifos X.</strong> The terms, the seven portals and the screens already match the product.</li>
+          <li><strong>Teams building a React app on Mifos X.</strong> The terms, the seven portals and the screens already match the product.</li>
           <li><strong>Lenders and fintechs</strong> building origination, servicing or collections consoles.</li>
           <li><strong>Banks, SACCOs, microfinance institutions and credit unions</strong> building teller, deposits and back-office screens.</li>
           <li><strong>Products deployed in more than one country.</strong> A new currency, script or direction is a tenant setting, not a redesign.</li>
@@ -162,18 +162,18 @@ export function Overview() {
   );
 }
 
-const INSTALL = `npm install github:Nayan/kasturi-design-system#<tag-or-commit> react react-dom`;
+const INSTALL = `npm install https://github.com/openMF/mifos-x-design-system/releases/download/v0.2.0/mifos-kasturi-0.2.0.tgz react react-dom`;
 const SETUP = `// Once, at the top of the app. Keep the six stylesheets in this order.
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import 'kasturi-design-system/theme.css';
-import 'kasturi-design-system/fonts.css';
-import 'kasturi-design-system/kasturi.css';
-import 'kasturi-design-system/components.css';
+import '@mifos/kasturi/theme.css';
+import '@mifos/kasturi/fonts.css';
+import '@mifos/kasturi/kasturi.css';
+import '@mifos/kasturi/components.css';
 
 import { Theme } from '@astryxdesign/core/theme';
-import { kasturiTheme } from 'kasturi-design-system/theme';
-import { TenantProvider } from 'kasturi-design-system';
+import { kasturiTheme } from '@mifos/kasturi/theme';
+import { TenantProvider } from '@mifos/kasturi';
 
 export function Root({ children }) {
   return (
@@ -182,9 +182,9 @@ export function Root({ children }) {
     </Theme>
   );
 }`;
-const FIRST_SCREEN = `import { AppShell, KpiTile, LedgerTable, Money, Section } from 'kasturi-design-system';
+const FIRST_SCREEN = `import { AppShell, KpiTile, LedgerTable, Money, Section } from '@mifos/kasturi';
 import { Dialog } from '@astryxdesign/core/Dialog';          // Astryx parts come straight from Astryx
-import { formatMoney } from 'kasturi-design-system/format';  // no React; safe on a server
+import { formatMoney } from '@mifos/kasturi/format';  // no React; safe on a server
 
 <Section title="Transactions" count={rows.length} asOf={asOf}>
   <LedgerTable columns={columns} rows={rows} totals={totals} />
@@ -192,13 +192,13 @@ import { formatMoney } from 'kasturi-design-system/format';  // no React; safe o
 
 export function Install() {
   return (
-    <Page title="Install" summary="Kasturi installs from its GitHub repository, pinned to a tag or a commit. It needs Node 22.18 or newer and React 19.">
+    <Page title="Install" summary="Kasturi installs from a GitHub release, already built. It needs Node 22.18 or newer and React 19.">
       <Prose>
         <h2 id="add-it-to-an-app">Add it to an app</h2>
       </Prose>
       <Source code={INSTALL} language="bash" />
       <Prose>
-        <p>The install builds the components on your machine, so lifecycle scripts must be allowed to run. Astryx arrives with Kasturi at the version Kasturi was checked against; do not install another beside it.</p>
+        <p>Nothing compiles on your machine, and install scripts can stay off. Astryx arrives with Kasturi at the version Kasturi was checked against; do not install another beside it. The components are React only; the formatters import no React.</p>
         <h2 id="load-the-theme">Load the theme</h2>
       </Prose>
       <Source code={SETUP} />
@@ -213,9 +213,9 @@ export function Install() {
         <table>
           <thead><tr><th scope="col">Import</th><th scope="col">What it holds</th></tr></thead>
           <tbody>
-            <tr><td><code>kasturi-design-system</code></td><td>The components: Money, LedgerTable, AppShell and the rest.</td></tr>
-            <tr><td><code>kasturi-design-system/format</code></td><td>Formatters and tenant settings. No React, so they run on a server.</td></tr>
-            <tr><td><code>kasturi-design-system/theme</code></td><td>The Astryx theme object for <code>&lt;Theme&gt;</code>.</td></tr>
+            <tr><td><code>@mifos/kasturi</code></td><td>The components: Money, LedgerTable, AppShell and the rest.</td></tr>
+            <tr><td><code>@mifos/kasturi/format</code></td><td>Formatters and tenant settings. No React, so they run on a server.</td></tr>
+            <tr><td><code>@mifos/kasturi/theme</code></td><td>The Astryx theme object for <code>&lt;Theme&gt;</code>.</td></tr>
             <tr><td><code>/theme.css</code> · <code>/fonts.css</code> · <code>/kasturi.css</code> · <code>/components.css</code></td><td>The four Kasturi stylesheets.</td></tr>
           </tbody>
         </table>
@@ -234,7 +234,7 @@ const MIFOS = `// Mifos X: the three values are already in the session.
 const MODES = `<Theme theme={kasturiTheme} mode="dark">…</Theme>     // light · dark
 <div data-density="dense">…</div>                     // rows 36px, small controls: for data-heavy screens
 <Money amount={1200} currency="USD" />                // one figure in another currency; everything else stays`;
-const SERVER = `import { formatMoney, formatDate, parseAmount } from 'kasturi-design-system/format';
+const SERVER = `import { formatMoney, formatDate, parseAmount } from '@mifos/kasturi/format';
 
 formatMoney(-1234567.5, { locale: 'fr-SN', currency: 'XOF' })?.text   // −1 234 568 F CFA
 formatDate('2026-10-07', { locale: 'es-MX', timeZone: 'America/Mexico_City' })

@@ -1,7 +1,7 @@
 Use AccountBalance on any savings or current account screen so the available figure is never shown without the arithmetic behind it.
 
 ```jsx
-import { AccountBalance } from 'kasturi-design-system';
+import { AccountBalance } from '@mifos/kasturi';
 <AccountBalance ledger={84250.4} uncleared={2500} holds={[{ label: 'Loan guarantee', amount: 5000, ref: 'LN-0042-131002' }]} minimumBalance={500} overdraftLimit={0}
   accruedInterest={312.18} interestRate={6} interestBasis="p.a., daily balance, posted monthly" lastPosted="2026-09-30" asOf="2026-10-07T15:42:00Z" />
 <AccountBalance variant="compact" ledger={84250.4} available={75050.4} />

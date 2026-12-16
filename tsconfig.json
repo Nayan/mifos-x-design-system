@@ -11,8 +11,8 @@
     "erasableSyntaxOnly": true,
     "skipLibCheck": true,
     "paths": {
-      "kasturi-design-system": ["./src/components/index.ts"],
-      "kasturi-design-system/format": ["./src/format/index.ts"]
+      "@mifos/kasturi": ["./src/components/index.ts"],
+      "@mifos/kasturi/format": ["./src/format/index.ts"]
     }
   },
   "include": ["src", "templates", "site"]

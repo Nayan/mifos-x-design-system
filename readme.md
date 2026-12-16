@@ -2,14 +2,14 @@
 
 # Kasturi
 
-[![check](https://github.com/Nayan/kasturi-design-system/actions/workflows/check.yml/badge.svg)](https://github.com/Nayan/kasturi-design-system/actions/workflows/check.yml)
+[![check](https://github.com/openMF/mifos-x-design-system/actions/workflows/check.yml/badge.svg)](https://github.com/openMF/mifos-x-design-system/actions/workflows/check.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-2D3A8C)](LICENSE)
 
-**A design system for software that moves money.** Core banking, lending, deposits, teller, collections and accounting screens, built from one set of parts. Kasturi is the design system for **Mifos X**: an [Astryx](https://github.com/meta/astryx) theme plus a financial layer that Mifos X screens are built from. It is not the app itself, and other Mifos apps can use it. Open source under MPL-2.0.
+**A design system for software that moves money.** Core banking, lending, deposits, teller, collections and accounting screens, built from one set of parts. Kasturi is the design system for **Mifos X**: an [Astryx](https://github.com/meta/astryx) theme plus a financial layer for Mifos X apps built in React. It is not the app itself: the Mifos X web app is written in Angular and keeps Angular Material. Open source under MPL-2.0.
 
-**[See it live](https://nayan.github.io/kasturi-design-system/)**: every component, pattern and screen, running, with its code. · [The 22 screens](https://nayan.github.io/kasturi-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
+**[See it live](https://openmf.github.io/mifos-x-design-system/)**: every component, pattern and screen, running, with its code. · [The 22 screens](https://openmf.github.io/mifos-x-design-system/?p=screens) · [Quick start](#quick-start) · [Reference](#reference)
 
-[![The Kasturi showcase site: the overview page with the same figures written for five tenants](.github/readme/overview.png)](https://nayan.github.io/kasturi-design-system/)
+[![The Kasturi showcase site: the overview page with the same figures written for five tenants](.github/readme/overview.png)](https://openmf.github.io/mifos-x-design-system/)
 
 > A general design system gives you a table and a text field. Kasturi gives you a ledger and an amount.
 
@@ -34,7 +34,7 @@ A team that builds on a general design system has to settle each of these itself
 
 ### Who it is for
 
-- **Teams building on Mifos X.** The terms, the seven portals and the screens already match the product.
+- **Teams building a React app on Mifos X.** The terms, the seven portals and the screens already match the product.
 - **Lenders and fintechs** building origination, servicing or collections consoles.
 - **Banks, SACCOs, microfinance institutions and credit unions** building teller, deposits and back-office screens.
 - **Products deployed in more than one country.** A new currency, script or direction is a tenant setting, not a redesign.
@@ -59,41 +59,45 @@ Kasturi is a theme and a layer, not a fork. Astryx is Meta's open-source React d
 | **20 banking components** | `Money` · `MoneyInput` · `CitedFigure` · `AsOfChip` · `StatusChip` · `KpiTile` · `AgeingIndicator` · `LedgerTable` · `AuditTrailRow` · `AgentStatus` · `AccountBalance` · `DepositTerm` · `TillSummary` · `PostingRun` · `Footing` · `AppShell` · `PhoneShell` · `Section` · `Button` · `TenantProvider` |
 | **Astryx, themed** | Every Astryx component (Dialog, Drawer, Table, Selector, DateInput, Toast …) under the Kasturi theme, imported straight from `@astryxdesign/core`. |
 | **22 screens** | For staff, at a desk: Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account. For a client, on a phone: Home · Account · Transfer · Loan · Loan application · Repayment · Foreclosure. For a field officer, on a phone: Today · Collection sheet · Client visit · Repayment |
-| **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://nayan.github.io/kasturi-design-system/?p=table-view). |
+| **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://openmf.github.io/mifos-x-design-system/?p=table-view). |
 | **Foundations** | 29 guideline cards: colour, type, space, motion, figure grammar, direction, terminology. |
-| **Formatters** | `kasturi-design-system/format`: money, dates, rates, amounts in words, amount parsing. No React, so they run on a server. |
+| **Formatters** | `@mifos/kasturi/format`: money, dates, rates, amounts in words, amount parsing. No React, so they run on a server. |
 | **For agents** | `SKILL.md` and one usage note per component (`components/*/*.prompt.md`). |
 
 | Loan account | Portfolio dashboard | Teller till |
 |---|---|---|
-| [![Loan account screen](.github/readme/loan-account.png)](https://nayan.github.io/kasturi-design-system/templates/loan-account/index.html) | [![Portfolio dashboard screen](.github/readme/portfolio-dashboard.png)](https://nayan.github.io/kasturi-design-system/templates/portfolio-dashboard/index.html) | [![Teller till screen](.github/readme/teller-till.png)](https://nayan.github.io/kasturi-design-system/templates/teller-till/index.html) |
+| [![Loan account screen](.github/readme/loan-account.png)](https://openmf.github.io/mifos-x-design-system/templates/loan-account/index.html) | [![Portfolio dashboard screen](.github/readme/portfolio-dashboard.png)](https://openmf.github.io/mifos-x-design-system/templates/portfolio-dashboard/index.html) | [![Teller till screen](.github/readme/teller-till.png)](https://openmf.github.io/mifos-x-design-system/templates/teller-till/index.html) |
 
 The same loan account for a tenant in the Emirates, dark and dense. No screen code changed; the tenant did.
 
-[![Loan account in Arabic, right to left, dark theme, dense rows](.github/readme/loan-account-ar.png)](https://nayan.github.io/kasturi-design-system/templates/loan-account/index.html?theme=dark&density=dense&locale=ar-AE)
+[![Loan account in Arabic, right to left, dark theme, dense rows](.github/readme/loan-account-ar.png)](https://openmf.github.io/mifos-x-design-system/templates/loan-account/index.html?theme=dark&density=dense&locale=ar-AE)
 
 ## Quick start
 
-Kasturi installs from this repository, pinned to a tag or a commit. It needs Node 22.18 or newer and React 19.
+Kasturi installs from a GitHub release. The file is already built: nothing compiles on your machine, and install scripts can stay off. It needs Node 22.18 or newer and React 19.
 
 ```bash
-npm install github:Nayan/kasturi-design-system#<tag-or-commit> react react-dom
+npm install https://github.com/openMF/mifos-x-design-system/releases/download/v0.2.0/mifos-kasturi-0.2.0.tgz react react-dom
 ```
 
-The install builds the components (`dist/lib/`) on your machine, so lifecycle scripts must be allowed to run (not `--ignore-scripts`). Then, once, at the top of the app:
+Your `package.json` pins that exact file and `package-lock.json` records its checksum. To move to a newer release, change the URL.
+
+**React only.** Kasturi's components are React 19, because Astryx's are. The formatters (`@mifos/kasturi/format`) import no React and run wherever `Intl` does.
+
+Then, once, at the top of the app:
 
 ```tsx
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import 'kasturi-design-system/theme.css';
-import 'kasturi-design-system/fonts.css';
-import 'kasturi-design-system/kasturi.css';
-import 'kasturi-design-system/components.css';
+import '@mifos/kasturi/theme.css';
+import '@mifos/kasturi/fonts.css';
+import '@mifos/kasturi/kasturi.css';
+import '@mifos/kasturi/components.css';
 
 import { Theme } from '@astryxdesign/core/theme';
-import { kasturiTheme } from 'kasturi-design-system/theme';
-import { TenantProvider, AppShell, Money } from 'kasturi-design-system';
-import { formatMoney } from 'kasturi-design-system/format';   // no React; safe on a server
+import { kasturiTheme } from '@mifos/kasturi/theme';
+import { TenantProvider, AppShell, Money } from '@mifos/kasturi';
+import { formatMoney } from '@mifos/kasturi/format';   // no React; safe on a server
 
 <Theme theme={kasturiTheme} mode="light">
   <TenantProvider locale="en-KE" currency="KES" timeZone="Africa/Nairobi">…</TenantProvider>
@@ -105,7 +109,7 @@ import { formatMoney } from 'kasturi-design-system/format';   // no React; safe 
 - Your bundler has to follow CSS `@import`s into `node_modules` and copy font files. Vite, webpack and esbuild all do.
 - Dark mode: `mode="dark"` on `<Theme>`, or `data-theme="dark"` on any ancestor. Dense: `data-density="dense"` on the screen root. Touch, for a phone: `PhoneShell` sets `data-density="touch"` itself, and so does `AppShell` when it is narrower than 640px.
 
-**Entry points:** `kasturi-design-system` (components) · `/format` (formatters and tenant settings) · `/theme` (the Astryx theme object) · `/theme.css` · `/fonts.css` · `/kasturi.css` · `/components.css`.
+**Entry points:** `@mifos/kasturi` (components) · `/format` (formatters and tenant settings) · `/theme` (the Astryx theme object) · `/theme.css` · `/fonts.css` · `/kasturi.css` · `/components.css`.
 
 To start from a finished screen, copy one of the twenty-two in `templates/`: each is one `.tsx` file, on `AppShell` for staff or on `PhoneShell` for a phone.
 
@@ -335,7 +339,7 @@ One fictional institution throughout: **Tamarind Community Bank**, a multi-count
 4. On an Astryx bump it always stops first on a stale `dist/`: the built theme files carry the Astryx version in their header. Run `npm run build`, read `git diff dist/`, commit. Version lines only means no token moved; anything else is a change to look at.
 5. If the type-check then names a file, Astryx changed a prop or token that file uses. Fix it there.
 6. Run `npm run build:preview` and look at the cards and templates in light and dark.
-7. Tag the commit. Apps move by changing the tag in their `package.json`.
+7. Release: run `npm version X.Y.Z --no-git-tag-version`, change the release URL in Quick start and on the site's Install page to the new version, move the `Unreleased` notes in `CHANGELOG.md` under a `## X.Y.Z · DD Mon YYYY` heading, merge, then push the tag `vX.Y.Z` straight away. `npm run test:pack` fails on the pull request if the URL or the heading does not match the version. The `release` workflow runs the checks, builds the package and attaches it to a GitHub release. Apps move by changing the release URL in their `package.json`.
 
 **The site.** `.github/workflows/pages.yml` builds `_site/` and deploys it to GitHub Pages on every push to `main`. The repository's Pages source must be set to "GitHub Actions" once.
 
@@ -359,7 +363,7 @@ The Kasturi mark is the Kannada letter ಕ (ka), the first letter of ಕಸ್�
 
 - `src/theme.ts` — the Kasturi theme (Astryx `defineTheme`). `src/icons.ts` — the icon map. `src/kasturi.css` — what a theme file cannot hold: density, per-script leading, right-to-left flips, print.
 - `src/components/` — the 20 components, TypeScript on Astryx, and `src/components.css`. `src/format/` — formatters and tenant settings, no React. `src/fonts.css` — IBM Plex from the Fontsource packages.
-- `dist/` — built output. `theme.css` and `kasturi.js` (the theme) are committed; `lib/` (components) and `preview/` are built on install or on demand.
+- `dist/` — built output. `theme.css` and `kasturi.js` (the theme) are committed; `lib/` (components) is built by `npm run build:lib` and is inside every release file; `preview/` is built on demand.
 - `components/` — one folder per component (`money/`, `ledger-table/` …) with its `.prompt.md` usage note and its preview card.
 - `templates/` — twenty-two page templates, one folder each (`<Name>.tsx` + `index.html`): eleven on AppShell for staff, eleven on PhoneShell: seven for a client's phone (`self-service-*`) and four for a field officer's (`field-*`). `shared.tsx` holds the specimen institution, the links between pages and the options bar; `self-service.tsx` holds the specimen client, her accounts and her loan; `field.tsx` holds the officer's day, one meeting's collection sheet and one client in arrears. Portal workspace is the base to copy. Start at `templates/index.html`.
 - `guidelines/` — foundation and grammar cards (Colors, Type, Spacing, Figure grammar, Brand), `specimen.js`, `card.css`.
