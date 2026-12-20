@@ -1,0 +1,31 @@
+<!-- @dsCard group="Components" viewport="900x200" name="Segmented bar" subtitle="Paid, overdue, not due yet in one bar, the figure at the end in words" -->
+<!--
+  Copyright since 2026 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Segmented bar · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, SegmentedBar } = Kasturi;
+function Samples() {
+  return (<div className="k-col" style={{ gap: 14 }}>
+    <SegmentedBar title="Principal" parts={[{ kind: 'paid', value: 120000 }, { kind: 'overdue', value: 8000 }, { kind: 'later', value: 222000 }]} />
+    <SegmentedBar title="Interest" parts={[{ kind: 'paid', value: 30420 }, { kind: 'overdue', value: 2105 }, { kind: 'later', value: 19800 }]} />
+    <SegmentedBar title="Principal, written off" parts={[{ kind: 'paid', value: 64000 }, { kind: 'written-off', value: 86000 }]} />
+  </div>);
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

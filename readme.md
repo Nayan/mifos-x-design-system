@@ -57,6 +57,7 @@ Kasturi is a theme and a layer, not a fork. Astryx is Meta's open-source React d
 | | |
 |---|---|
 | **20 banking components** | `Money` · `MoneyInput` · `CitedFigure` · `AsOfChip` · `StatusChip` · `KpiTile` · `AgeingIndicator` · `LedgerTable` · `AuditTrailRow` · `AgentStatus` · `AccountBalance` · `DepositTerm` · `TillSummary` · `PostingRun` · `Footing` · `AppShell` · `PhoneShell` · `Section` · `Button` · `TenantProvider` |
+| **7 chart parts** | `Donut` · `BarList` · `Columns` · `Ring` · `SegmentedBar` · `InstalmentChart` · `StateSquare` |
 | **Astryx, themed** | Every Astryx component (Dialog, Drawer, Table, Selector, DateInput, Toast …) under the Kasturi theme, imported straight from `@astryxdesign/core`. |
 | **22 screens** | For staff, at a desk: Portal workspace · Client 360 · Savings account · Term deposit · Interest posting · Loan account · Disbursal entry · Collections worklist · Portfolio dashboard · Teller till · Statement of account. For a client, on a phone: Home · Account · Transfer · Loan · Loan application · Repayment · Foreclosure. For a field officer, on a phone: Today · Collection sheet · Client visit · Repayment |
 | **6 patterns** | Table view · Entry form · Confirm before posting · Approval step · Record drawer · KPI strip. Each is one file to copy, on the [site](https://openmf.github.io/mifos-x-design-system/?p=table-view). |
@@ -296,6 +297,15 @@ Boolean props follow Astryx's convention: `isLoading`, `isDisabled`, `hasLegend`
 - `LedgerTable` — Table with money, number and rate columns (all end-aligned, tenant-formatted), totals band above, sticky opaque header, selection column, row states, keyboard j/k/space/enter, Comfortable and Dense, print mode. On a phone it stacks each row by itself (narrower than 640px; `layout="list"` or `"table"` forces one): the text column leads, the amount ends the row, and under them run the status chips and the details. A column takes `list: 'title' | 'amount' | 'hidden'`, or `table: 'hidden'` to appear in the stacked row only. Astryx Table parts, CheckboxInput, EmptyState, Skeleton, IconButton. → `components/ledger-table/`
 - `AuditTrailRow` — immutable event: when, who (person / system / agent), what, before → after, reason. Kasturi markup. → `components/audit-trail-row/`
 - `AgentStatus` — agent-state guideline as a component: idle · working · needs input · done · paused, with progress, confidence (a word plus its basis) and source IDs. Third person, on the one agent surface. Astryx Spinner, Link, ProgressBar. → `components/agent-status/`
+
+**Charts** (Donut, BarList and Columns are drawn by Recharts; the rest is Kasturi markup. Each is a figure with a sentence and a hidden table of its figures.)
+- `Donut` — parts of a whole: total in the middle, legend with amount and share; from the sixth part on the smallest fold into Other. → `components/donut/`
+- `BarList` — one bar per named row from a shared start line, figure at the bar's end; with `onOpenRow` each name is a link. `tone="ageing"` takes the ageing colours. → `components/bar-list/`
+- `Columns` — counts or amounts per period; a figure only on the largest and the current column; a period still running is lighter. → `components/columns/`
+- `Ring` — one share as an arc, with your words in the middle; no share reads "Not available". → `components/ring/`
+- `SegmentedBar` — paid, overdue, left and written off of one amount, in words at its end. → `components/segmented-bar/`
+- `InstalmentChart` — one loan's instalments: a rail of stacked columns (principal, interest, fees; pale until paid) up to 18, a year grid of squares above that. Hover or keyboard card per instalment. → `components/instalment-chart/`
+- `StateSquare` — one instalment's state as a shape: paid, paid late, overdue (filled to the share paid), next, later, written off, rescheduled. → `components/state-square/`
 
 **Deposits and teller**
 - `AccountBalance` — ledger − uncleared − holds − minimum + overdraft = available, with holds itemised and a warning when core disagrees. → `components/account-balance/`

@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" viewport="900x120" name="State square" subtitle="One instalment's state: the fill is the share paid; colour and edge are the state" -->
+<!--
+  Copyright since 2026 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>State square · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, StateSquare, INSTALMENT_STATES, KasturiWords } = Kasturi;
+function Samples() {
+  return (<div className="k-row" style={{ gap: 18 }}>
+    {INSTALMENT_STATES.map((s) => <span key={s} className="k-row" style={{ gap: 6 }}><StateSquare state={s} share={s === 'overdue' ? 0.45 : 0} /><span className="k-meta">{s}</span></span>)}
+  </div>);
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

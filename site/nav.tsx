@@ -9,6 +9,7 @@
 /* Every page of the site, in the order of the side navigation: from the smallest part to the whole screen. */
 import type { ComponentType } from 'react';
 import * as banking from './pages/banking.tsx';
+import { Charts } from './pages/charts.tsx';
 import * as data from './pages/data.tsx';
 import * as elements from './pages/elements.tsx';
 import * as forms from './pages/forms.tsx';
@@ -31,7 +32,7 @@ export const NAV: NavGroup[] = [
   { title: 'Forms', pages: [page('text-inputs', 'Text and amounts', forms.TextInputs), page('choices', 'Choices', forms.Choices), page('dates', 'Dates, times and files', forms.DatesAndFiles)] },
   { title: 'Navigation', pages: [page('menus', 'Menus', navigation.Menus), page('bars', 'Bars, tabs and steps', navigation.Bars)] },
   { title: 'Overlays', pages: [page('dialogs', 'Dialogs and drawers', overlays.Dialogs), page('popovers', 'Popovers and tips', overlays.Popovers), page('messages', 'Messages', overlays.Messages)] },
-  { title: 'Data', pages: [page('tables', 'Tables', data.Tables), page('lists', 'Lists and details', data.Lists), page('surfaces', 'Sections and cards', data.Surfaces)] },
+  { title: 'Data', pages: [page('tables', 'Tables', data.Tables), page('lists', 'Lists and details', data.Lists), page('surfaces', 'Sections and cards', data.Surfaces), page('charts', 'Charts', Charts)] },
   { title: 'Banking modules', pages: [page('portfolio', 'KPIs and ageing', banking.Portfolio), page('deposits', 'Deposits', banking.Deposits), page('operations', 'Teller, posting and agents', banking.Operations), page('shell', 'App shell', banking.Shell), page('phone', 'Phone', Phone)] },
   { title: 'Patterns', pages: [page('table-view', 'Table view', patterns.TableView), page('entry-form', 'Entry form', patterns.EntryForm), page('confirm', 'Confirm before posting', patterns.Confirm), page('approval', 'Approval step', patterns.Approval), page('record-drawer', 'Record drawer', patterns.RecordDrawer), page('kpi-strip', 'KPI strip', patterns.KpiStrip)] },
   { title: 'Screens', pages: [page('screens', 'All 22 screens', Screens)] },

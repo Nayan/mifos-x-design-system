@@ -1,0 +1,33 @@
+<!-- @dsCard group="Components" viewport="900x400" name="Bar list" subtitle="One bar per named row from a shared start line, the figure at its end" -->
+<!--
+  Copyright since 2026 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Bar list · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, BarList } = Kasturi;
+const branches = [{ label: 'Kisumu Central', sub: '248 loans · 31 in arrears', value: 18406250 }, { label: 'Kisumu West', sub: '173 loans · 19 in arrears', value: 12118400 }, { label: 'Siaya', sub: '121 loans · 22 in arrears', value: 7982600 }, { label: 'Homa Bay', sub: '96 loans · 9 in arrears', value: 6240300 }];
+const arrears = [{ label: '1–30 days', sub: '2,110 loans', value: 421500 }, { label: '31–60 days', sub: '964 loans', value: 208300 }, { label: '61–90 days', sub: '612 loans', value: 139800 }, { label: '91+ days', sub: '701 loans', value: 162400 }];
+function Samples() {
+  return (<div className="k-col" style={{ gap: 16 }}>
+    <BarList title="By branch" rows={branches} onOpenRow={() => {}} />
+    <div className="k-col" style={{ gap: 6 }}><span className="k-cap">Arrears by days late · ageing, order kept</span>
+      <BarList title="Arrears by days late" rows={arrears} sort="none" tone="ageing" /></div>
+  </div>);
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>
