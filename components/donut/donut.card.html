@@ -1,0 +1,28 @@
+<!-- @dsCard group="Components" viewport="760x300" name="Donut" subtitle="Parts of one whole: the ring, the total in the middle, a legend with amount and share" -->
+<!--
+  Copyright since 2026 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Donut · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, Donut } = Kasturi;
+const parts = [{ label: 'Biashara loan', sub: '112 loans', value: 8420500 }, { label: 'Asset finance', sub: '41 loans', value: 4918300 }, { label: 'School fees loan', sub: '88 loans', value: 3206450 }, { label: 'Emergency loan', sub: '95 loans', value: 1861000 }];
+function Samples() {
+  return <Donut title="Loan book by product" parts={parts} center={{ label: 'outstanding' }} />;
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>

@@ -1,0 +1,38 @@
+<!-- @dsCard group="Components" viewport="1100x560" name="Instalment chart" subtitle="A repayment schedule at a glance: a rail up to 18 instalments, a year grid above" -->
+<!--
+  Copyright since 2026 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Instalment chart · Kasturi</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../../guidelines/card.css">
+<script src="../../dist/preview/kasturi.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../guidelines/specimen.js"></script>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { React, mount, InstalmentChart } = Kasturi;
+// Fictional loans on business date 7 Oct 2026. Paid up to an instalment (one or two paid 4 days late), the next one overdue with 45% paid, then next due, then later.
+const schedule = (n, start, paidUpTo) => Array.from({ length: n }, (_, i) => {
+  const d = new Date(Date.UTC(start[0], start[1] - 1 + i, 7)).toISOString().slice(0, 10);
+  const principal = Math.round(350000 / n * (0.92 + i * 0.16 / n)), interest = Math.round((n - i) * 4900 / n * 12 / 12), fees = i === 0 ? 1500 : 0, total = principal + interest + fees;
+  const state = i < paidUpTo ? (i === 2 || i === 13 ? 'paid-late' : 'paid') : i === paidUpTo ? 'overdue' : i === paidUpTo + 1 ? 'next' : 'later';
+  return { number: i + 1, dueDate: d, principal, interest, fees, state, paid: state === 'overdue' ? Math.round(total * 0.45) : state.startsWith('paid') ? total : 0,
+    paidOn: state === 'paid-late' ? d.slice(0, 8) + '11' : state === 'paid' ? d : undefined, daysLate: state === 'paid-late' ? 4 : state === 'overdue' ? 30 : undefined };
+});
+function Samples() {
+  return (<div className="k-col" style={{ gap: 24 }}>
+    <InstalmentChart title="Instalments" instalments={schedule(12, [2026, 1], 8)} />
+    <InstalmentChart title="Instalments" instalments={schedule(36, [2024, 9], 24)} hasKey={false} />
+  </div>);
+}
+function App() {
+  return (<div className="k-split">
+    <div className="k-panel"><Samples /></div>
+    <div data-theme="dark" className="k-panel" style={{ background: 'var(--color-background-surface)', color: 'var(--color-text-primary)' }}><Samples /></div>
+  </div>);
+}
+mount(<App />);
+</script></body></html>
