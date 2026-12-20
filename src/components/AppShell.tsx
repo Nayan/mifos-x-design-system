@@ -77,6 +77,7 @@ export interface AppShellProps {
   portals?: Portal[];
   counts?: Record<string, ReactNode>;
   links?: Record<string, string>;
+  /** Called on a nav item click, and on every portal switch (Alt+1 to Alt+9, the rail, the portal menu) with that portal's first nav item. */
   onNavigate?: (portal: string, nav: string) => void;
   institution?: { name?: string; mark?: string; branch?: string; branchCode?: string };
   user?: { name?: string; role?: string };
@@ -151,6 +152,12 @@ function Shell({
   const setTab = (i: number) => { setTabInner(i); onTabChange?.(i); };
   const P = portals.find((p) => p.id === portalId) || portals[0];
   const pIndex = portals.indexOf(P);
+  // Every way of switching portal, the one already open included, opens its first nav item, as a nav item click would: each Mifos X app opens on its dashboard.
+  const switchTo = (p: Portal) => {
+    const first = p.nav[0]?.[1][0]?.[0];
+    setPortalId(p.id); setMenuOpen(false);
+    if (first !== undefined) { setNavId(first); onNavigate?.(p.id, first); }
+  };
 
   // Shortcuts: Alt+1–9 portals, [ sidebar, ] panel.
   useEffect(() => {
@@ -158,12 +165,12 @@ function Shell({
     const onKey = (e: KeyboardEvent) => {
       // Never while typing, and never with Ctrl or Cmd: AltGr (Ctrl+Alt) and Option plus a digit type @ { [ ] } on many keyboards.
       if (typing(e.target) || e.metaKey || e.ctrlKey) return;
-      if (e.altKey && /^Digit[1-9]$/.test(e.code) && portals[Number(e.code.slice(5)) - 1]) { e.preventDefault(); setPortalId(portals[Number(e.code.slice(5)) - 1].id); }
+      if (e.altKey && /^Digit[1-9]$/.test(e.code) && portals[Number(e.code.slice(5)) - 1]) { e.preventDefault(); switchTo(portals[Number(e.code.slice(5)) - 1]); }
       else if (e.key === ']' && hasPanel) setPanelUser(!panelOpen);
       else if (e.key === '[') { if (phone) setMenuOpen(!menuOpen); else setSideUser(!sideOpen); }
     };
     window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey);
-  }, [portals, hasPanel, panelOpen, sideOpen, phone, menuOpen]);
+  }, [portals, hasPanel, panelOpen, sideOpen, phone, menuOpen, onNavigate]);
 
   const bd = businessDate ? formatDate(businessDate, { tenant }) : null;
   const synced = syncedAt ? formatDateTime(syncedAt, { tenant }).replace(formatDate(syncedAt, { tenant }), '').trim() : null;
@@ -175,7 +182,7 @@ function Shell({
       {portals.map((p, i) => (
         <span key={p.id} className="kasturi-rail-item" data-current={p.id === P.id ? '' : undefined}>
           <IconButton variant="ghost" size="lg" label={`${p.label} (Alt+${i + 1})`} tooltip={`${p.label} · Alt+${i + 1}`} icon={<Icon icon={p.icon} size="sm" />} aria-current={p.id === P.id ? 'true' : undefined}
-            onClick={() => { setPortalId(p.id); if (!sideOpen) setSideUser(true); }} />
+            onClick={() => { switchTo(p); if (!sideOpen) setSideUser(true); }} />
         </span>
       ))}
       <span aria-hidden="true" className="kasturi-rail-gap"></span>
@@ -191,7 +198,7 @@ function Shell({
   const sideNav = sideOpen ? (
     <SideNav aria-label={`${P.label} navigation`}
       header={<SideNavHeading heading={P.label} subheading={phone ? 'Switch portal' : `Switch portal · Alt+${pIndex + 1}`} icon={<Icon icon={P.icon} />}
-        menu={portals.map((p, i) => <DropdownMenuItem key={p.id} icon={p.icon} label={p.label} description={p.desc} endContent={<Kbd keys={`Alt+${i + 1}`} />} onClick={() => setPortalId(p.id)} />)} />}
+        menu={portals.map((p, i) => <DropdownMenuItem key={p.id} icon={p.icon} label={p.label} description={p.desc} endContent={<Kbd keys={`Alt+${i + 1}`} />} onClick={() => switchTo(p)} />)} />}
       footer={
         <div className="kasturi-shell-who">
           <SideNavItem size="sm" label={institution.branch || 'Head office'} icon="kasturi:landmark" endContent={institution.branchCode ? <code data-kasturi-id="">{institution.branchCode}</code> : undefined} onClick={() => {}} />

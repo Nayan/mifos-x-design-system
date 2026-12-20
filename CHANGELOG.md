@@ -4,7 +4,9 @@ What changed, newest first. Apps pin Kasturi to a release, so each entry says wh
 
 ## Unreleased
 
-Nothing yet.
+### Fixed
+
+- **Switching portal tells the app.** Alt+1 to Alt+9, the rail and the portal menu now call `onNavigate` with the portal's first nav item, the portal already open included, so the page changes with the sidebar. On a phone the menu closes, as it does after a nav item.
 
 ## 0.2.0 · 11 Dec 2026 · first release
 
