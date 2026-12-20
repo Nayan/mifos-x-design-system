@@ -52,15 +52,22 @@ const cases: Record<string, ReactElement> = {
   PhoneShell: <K.PhoneShell title="Jamii Savings" subtitle="SA-0042-118736" back={{ href: '/' }} tabs={[{ id: 'home', label: 'Home', icon: 'kasturi:house' }, { id: 'loans', label: 'Loans', icon: 'kasturi:hand-coins', count: 1 }]} tab="loans" footer="Transfer">Body</K.PhoneShell>,
   Footing: <K.Footing label="What leaves your account"><K.FootingRow label="Transfer" value={<K.Money amount={15000} />} /><K.FootingRow op="+" label="Fee" value={<K.Money amount={30} />} /><K.FootingRow op="=" label="Total" value={<K.Money amount={15030} />} isTotal /></K.Footing>,
   TenantProvider: <K.TenantProvider locale="ar-EG" currency="EGP"><K.Money amount={1250} /></K.TenantProvider>,
+  Donut: <K.Donut title="Loan book by product" parts={[{ label: 'Biashara loan', value: 600 }, { label: 'Asset finance', value: 400 }]} center={{ label: 'outstanding' }} />,
+  BarList: <K.BarList title="By branch" rows={[{ label: 'Siaya', value: 100 }, { label: 'Kisumu Central', sub: '248 loans', value: 300 }]} onOpenRow={() => {}} />,
+  Columns: <K.Columns title="Loans disbursed" columns={[{ label: 'Sept', value: 33 }, { label: 'Oct', value: 6, isPartial: true, isCurrent: true }]} />,
+  Ring: <K.Ring title="Repaid" share={0.62}>62%</K.Ring>,
+  SegmentedBar: <K.SegmentedBar title="Principal" parts={[{ kind: 'paid', value: 120000 }, { kind: 'overdue', value: 8000 }, { kind: 'later', value: 222000 }]} />,
+  InstalmentChart: <K.InstalmentChart title="Instalments" instalments={[{ number: 1, dueDate: '2026-09-07', principal: 1000, interest: 100, state: 'overdue', paid: 495, daysLate: 30 }, { number: 2, dueDate: '2026-10-07', principal: 1000, interest: 90, state: 'next' }]} />,
+  StateSquare: <K.StateSquare state="overdue" share={0.45} />,
 };
 
 const out: Record<string, string> = {};
 for (const [name, node] of Object.entries(cases)) {
-  try { out[name] = text(node); rule(out[name].trim().length > 0, `${name} rendered nothing`); }
+  try { out[name] = text(node); rule(out[name].trim().length > 0 || /aria-label="[^"]+"/.test(html(node)), `${name} rendered nothing`); }
   catch (e) { out[name] = ''; fails.push(`${name} threw: ${(e as Error).message}`); }
 }
 // Every component in the index has a case (the hook, the constants and the two helpers aside).
-const skipped = ['useTenant', 'KasturiPortals', 'AGE_LABELS', 'AgeMark', 'ageStep', 'FootingRow'];
+const skipped = ['useTenant', 'KasturiPortals', 'AGE_LABELS', 'AgeMark', 'ageStep', 'FootingRow', 'INSTALMENT_STATES'];
 const missing = Object.keys(K).filter((k) => !skipped.includes(k) && !(k in cases));
 rule(missing.length === 0, `no case for: ${missing.join(', ')}`);
 
@@ -139,6 +146,15 @@ const CHECKS: [what: string, ok: () => unknown][] = [
   ['AppShell on a phone: a top bar with a menu button, the rail and sidebar inside the menu, touch density, no keyboard hints; on a desk none of that', () => { const phone = html(<K.AppShell defaultIsPhone title="Loan" businessDate="2026-10-07" density="dense" institution={{ name: 'Tamarind Community Bank', branch: 'Kisumu Central' }}>Body</K.AppShell>); const desk = html(<K.AppShell title="Loan" businessDate="2026-10-07">Body</K.AppShell>); return /data-phone/.test(phone) && /data-density="touch"/.test(phone) && /kasturi-shell-bar/.test(phone) && /aria-label="Menu"/.test(phone) && /Kisumu Central/.test(phone) && !/kasturi-status-keys/.test(phone) && !/data-phone|kasturi-shell-bar|aria-label="Menu"/.test(desk) && /kasturi-status-keys/.test(desk) && /kasturi-rail/.test(desk); }],
   ['AppShell on a phone: the environment is named only when it is not production', () => !/kasturi-status-env/.test(html(<K.AppShell defaultIsPhone title="Loan">Body</K.AppShell>)) && /kasturi-status-env[^>]*data-warn[^>]*>.*Staging/.test(html(<K.AppShell defaultIsPhone title="Loan" environment="Staging">Body</K.AppShell>))],
   ['AppShell: the first render does not read the window, so server and browser agree', () => { const g = globalThis as { window?: unknown }; g.window = { innerWidth: 900 }; try { return !/Show sidebar/.test(text(<K.AppShell title="Loan">Body</K.AppShell>)); } finally { delete g.window; } }],
+  ['Charts: each is a figure named by its title and described by a sentence made from the data, with a table of every mark', () => { const h = html(cases.Donut); const id = (h.match(/aria-describedby="([^"]+)"/) || [])[1]; return /<figure[^>]*aria-label="Loan book by product"/.test(h) && !!id && new RegExp(`id="${id}"[^>]*>Loan book by product: Biashara loan 60\\.0%, Asset finance 40\\.0%`).test(h) && /<th scope="row">Biashara loan<\/th><td>Ksh.600\.00<\/td>/.test(h); }],
+  ['Donut: from the sixth part on, the smallest fold into one Other, and the middle is the total', () => { const t = text(<K.Donut title="Book" parts={[50, 40, 30, 20, 10, 5].map((value, i) => ({ label: `P${i}`, value }))} />); return /P3.*Other/.test(t) && !/P4|P5/.test(t.replace(/Book:.*?Other[^,]*,?/, '')) && /Ksh 155/.test(t); }],
+  ['Charts: nothing to draw is one line in the tenant\'s words, never an empty chart; loading is a skeleton', () => /Nothing in this period/.test(text(<K.Columns title="Disbursed" columns={[{ label: 'Oct', value: 0 }]} />)) && /لا شيء في هذه الفترة/.test(text(<K.TenantProvider locale="ar-AE" currency="AED"><K.BarList title="By branch" rows={[]} /></K.TenantProvider>)) && /aria-busy="true"/.test(html(<K.Donut title="Book" parts={[]} isLoading />))],
+  ['BarList: with onOpenRow each name is a button, largest first', () => { const h = html(cases.BarList); return count(h, /<button type="button" class="kasturi-chart-link"/g) === 2 && h.indexOf('Kisumu Central') < h.indexOf('Siaya'); }],
+  ['Columns: a period still running says "so far" in its table row', () => /Oct<\/th><td>6 \(so far\)/.test(html(cases.Columns))],
+  ['Ring: the share is in its name; no share is "Not available", with no arc', () => /aria-label="Repaid: 62%"/.test(html(cases.Ring)) && /aria-label="Repaid: Not available"/.test(html(<K.Ring title="Repaid" share={null} />)) && count(html(<K.Ring title="Repaid" share={null} />), /<circle/g) === 1],
+  ['SegmentedBar: the end says what is paid of the whole, exactly', () => /Ksh 120,000\.00 paid of Ksh 350,000\.00/.test(out.SegmentedBar)],
+  ['InstalmentChart: a rail up to 18 instalments, the year grid above; the hover card and table say how each was paid', () => { const many = Array.from({ length: 19 }, (_, i) => ({ number: i + 1, dueDate: `20${26 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}-07`, principal: 100, interest: 10, state: 'later' as const })); return /kasturi-instalment-rail/.test(html(cases.InstalmentChart)) && /kasturi-year-grid/.test(html(<K.InstalmentChart title="Instalments" instalments={many} />)) && /Instalment 1 of 2.*Ksh 495\.00 paid · 30 days overdue/.test(out.InstalmentChart); }],
+  ['StateSquare: the state and the share paid are in words, unless it sits beside words that say them', () => /role="img" aria-label="Overdue, 45% paid"/.test(html(cases.StateSquare)) && /aria-hidden="true"/.test(html(<K.StateSquare state="paid" isDecorative />))],
   ['Term deposit template: the browser frame shows the address, not a {{ placeholder }}', () => /^tamarind\.mifos\.cloud\/deposits\/fixed\/FD-/.test(part(probe(() => (TEMPLATES['term-deposit'].Page as (p: object) => unknown)({ ...DEFAULTS, ...TEMPLATES['term-deposit'].defaults }), () => {}), (p) => typeof p.url === 'string')?.props.url)],
 ];
 for (const [what, ok] of CHECKS) { try { rule(!!ok(), what); } catch (e) { fails.push(`${what}\n    threw: ${(e as Error).message}`); } }

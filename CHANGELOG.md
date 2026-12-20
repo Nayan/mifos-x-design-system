@@ -4,6 +4,16 @@ What changed, newest first. Apps pin Kasturi to a release, so each entry says wh
 
 ## Unreleased
 
+### Added
+- **Charts.** Seven parts for dashboards and loan pages, on a new **Charts** page of the site. Nothing changes for an app that does not use them.
+  - `Donut` (parts of a whole, at most five slices), `BarList` (rows to compare, names as links), `Columns` (counts per period). Drawn by Recharts.
+  - `Ring` (one share, such as repaid), `SegmentedBar` (paid, overdue and left of one amount), `StateSquare` (one instalment's state). Kasturi markup.
+  - `InstalmentChart`: one loan's repayment picture. Up to 18 instalments it is a rail of stacked columns; above that a year grid of squares.
+  - Every chart is a figure named by its title, described by a sentence made from the data, with a hidden table of every figure. Tooltips open on hover and keyboard focus. Each has a loading shape and a one-line empty state. Right-to-left tenants get mirrored charts.
+  - Five series colours, `--kasturi-color-series-1` to `-5` (5 is the neutral "Other"), light and dark.
+  - Chart words in all seven languages (`TenantProvider`).
+- **New dependency:** `recharts` 3.11.3. An app installing the release file gets it with Kasturi.
+
 ### Fixed
 
 - **Switching portal tells the app.** Alt+1 to Alt+9, the rail and the portal menu now call `onNavigate` with the portal's first nav item, the portal already open included, so the page changes with the sidebar. On a phone the menu closes, as it does after a nav item.

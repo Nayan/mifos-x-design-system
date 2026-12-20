@@ -145,6 +145,14 @@ export const kasturiTheme = defineTheme({
     '--kasturi-color-age-5': ['#86182A', '#F2697C'],
     '--kasturi-color-age-5-muted': ['#F2DADE', '#F2697C29'],
 
+    // Chart series: a chart's categories, in this order. Distinct under the common colour-vision deficiencies on both
+    // surfaces; a chart still names every mark, so colour is never alone. Series 5 is neutral: it is the "Other" slice.
+    '--kasturi-color-series-1': ['#0064E0', '#2694FE'],
+    '--kasturi-color-series-2': ['#E9690B', '#E67E10'],
+    '--kasturi-color-series-3': ['#009688', '#26A69A'],
+    '--kasturi-color-series-4': ['#5B08D8', '#7952FF'],
+    '--kasturi-color-series-5': ['#7C849B', '#8C939B'],
+
     // Agent surface and provenance underline.
     '--kasturi-color-agent-muted': ['#ECEEF6', '#20253A'],
     '--kasturi-color-cite-underline': ['#7C849B', '#737B95'],

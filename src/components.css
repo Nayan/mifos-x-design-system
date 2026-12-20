@@ -468,3 +468,101 @@
 .kasturi-run-list [data-kasturi-id]{font-family:var(--kasturi-text-id-family);font-size:12px;white-space:nowrap}
 [data-density="touch"] .kasturi-run-list > div{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
 [data-density="touch"] .kasturi-run-list > div > :first-child{grid-column:1 / -1}
+
+/* ── Charts. Recharts draws the marks of Donut, BarList, Columns and the instalment rail; everything around them is here.
+ * The plot is drawn left to right in every tenant (the chart mirrors itself by reversing its axis), so its SVG text anchors stay put. ── */
+.kasturi-chart{margin:0;min-width:0;color:var(--color-text-primary);font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading)}
+.kasturi-chart svg{direction:ltr;overflow:visible}
+.kasturi-chart svg:focus{outline:none}
+.kasturi-chart .recharts-wrapper:has(svg:focus-visible){outline:var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);outline-offset:var(--focus-outline-offset);border-radius:var(--radius-inner)}
+.kasturi-chart text,.kasturi-chart-tick{font-family:var(--font-family-body);font-size:12px;fill:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.kasturi-chart-tick[data-current]{fill:var(--color-text-primary);font-weight:var(--font-weight-semibold)}
+.kasturi-chart .kasturi-chart-figure{fill:var(--color-text-primary);font-size:13px}
+.kasturi-chart .kasturi-chart-figure[data-strong]{font-weight:var(--font-weight-semibold)}
+.kasturi-chart-empty{margin:0;display:flex;align-items:center;justify-content:center;color:var(--color-text-secondary);border:1px dashed var(--color-border);border-radius:var(--radius-inner)}
+.kasturi-chart-swatch{inline-size:10px;block-size:10px;border-radius:3px;flex:none}
+.kasturi-chart-card{display:flex;flex-direction:column;gap:var(--spacing-1);min-inline-size:180px;max-inline-size:260px;padding:var(--spacing-3);border-radius:var(--radius-container,8px);background:var(--color-background-popover);border:1px solid var(--color-border);box-shadow:var(--shadow-med);color:var(--color-text-primary);font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading);text-align:start}
+.kasturi-chart-card-title{display:flex;align-items:center;gap:var(--spacing-2);font-weight:var(--font-weight-semibold);font-size:var(--text-body-size)}
+.kasturi-chart-card-value{font-variant-numeric:tabular-nums;font-weight:var(--font-weight-medium)}
+.kasturi-chart-card-rows{display:grid;grid-template-columns:10px minmax(0,1fr) auto;column-gap:var(--spacing-2);row-gap:var(--spacing-1);align-items:center}
+.kasturi-chart-card-rows > span{display:contents}
+.kasturi-chart-card-rows > [data-total] > *{font-weight:var(--font-weight-semibold);padding-block-start:var(--spacing-1);border-block-start:1px solid var(--color-border)}
+.kasturi-chart-card-rows > [data-total] > :first-child{border:0}
+.kasturi-chart [data-state="overdue"]{color:var(--color-text-error)}
+.kasturi-chart [data-state="paid-late"]{color:var(--color-text-warning)}
+.kasturi-chart-link{all:unset;cursor:pointer;color:var(--color-text-accent);text-decoration:underline;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis}
+.kasturi-chart-link:focus-visible{outline:var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);outline-offset:var(--focus-outline-offset)}
+/* Legend and keys. */
+.kasturi-chart-legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;gap:var(--spacing-2-5,10px) var(--spacing-3);align-items:center;flex:1 1 340px;max-inline-size:480px;min-width:0}
+.kasturi-chart-legend > li{display:contents}
+.kasturi-chart-legend-name{display:flex;flex-direction:column;min-width:0}
+.kasturi-chart-legend-name > *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kasturi-chart-keys{display:flex;flex-direction:column;gap:var(--spacing-2);margin-block-start:var(--spacing-4)}
+.kasturi-chart-key{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--spacing-4);row-gap:var(--spacing-1-5);color:var(--color-text-secondary)}
+.kasturi-chart-key > span{display:inline-flex;align-items:center;gap:var(--spacing-1-5)}
+.kasturi-chart-key-title{font-weight:var(--font-weight-semibold);color:var(--color-text-primary)}
+/* Donut: the legend goes under the ring when the two no longer fit side by side. */
+.kasturi-donut{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-6)}
+.kasturi-donut-plot{position:relative;inline-size:180px;block-size:180px;flex:none}
+.kasturi-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.kasturi-donut-total{font-size:18px;font-weight:var(--font-weight-semibold);font-variant-numeric:tabular-nums}
+/* BarList: a column of names, then the bars from a shared start line. */
+.kasturi-bar-list{display:grid;grid-template-columns:minmax(120px,32%) minmax(0,1fr);column-gap:var(--spacing-4)}
+.kasturi-bar-list-names{list-style:none;margin:0;padding:0}
+.kasturi-bar-list-names > li{block-size:var(--kasturi-chart-row);display:flex;flex-direction:column;justify-content:center;min-width:0}
+.kasturi-bar-list-names > li > *{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kasturi-bar-list-bars{border-inline-start:1px solid var(--color-border);min-width:0}
+/* Ring. */
+.kasturi-ring{position:relative;flex:none}
+.kasturi-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;text-align:center}
+/* SegmentedBar: 2px gaps; written off is striped. */
+/* The figure column has a fixed width, so bars stacked in one card are drawn to one scale; in a narrow column it goes under the bar. */
+.kasturi-chart[data-kind="segmented-bar"]{container-type:inline-size}
+.kasturi-segmented-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--spacing-4);row-gap:var(--spacing-1);align-items:center}
+.kasturi-segmented-bar > .kasturi-num{min-inline-size:17rem}
+@container (max-width:480px){.kasturi-segmented-bar{grid-template-columns:minmax(0,1fr)}.kasturi-segmented-bar > .kasturi-num{min-inline-size:0;text-align:start}}
+.kasturi-segmented-bar-track{display:flex;gap:2px;block-size:12px}
+.kasturi-segmented-bar-track > span{min-inline-size:3px;border-radius:3px;background:var(--color-track)}
+.kasturi-segmented-bar-track > [data-kind="paid"]{background:var(--color-accent)}
+.kasturi-segmented-bar-track > [data-kind="overdue"]{background:var(--color-warning)}
+.kasturi-segmented-bar-track > [data-kind="written-off"]{background:repeating-linear-gradient(135deg,var(--color-error) 0 3px,var(--color-error-muted) 3px 6px)}
+/* StateSquare: the fill is the share paid, the colour and the edge the state. */
+.kasturi-state-square{--kasturi-square-color:var(--color-border-emphasized);display:inline-block;flex:none;box-sizing:border-box;inline-size:var(--kasturi-square-size);block-size:var(--kasturi-square-size);border-radius:4px;border:2px solid var(--kasturi-square-color);background:transparent;vertical-align:middle}
+.kasturi-state-square[data-state="paid"]{--kasturi-square-color:var(--color-success);background:var(--kasturi-square-color)}
+.kasturi-state-square[data-state="paid-late"]{--kasturi-square-color:var(--color-warning);background:radial-gradient(circle,var(--color-background-surface) 0 22%,var(--kasturi-square-color) 26%)}
+.kasturi-state-square[data-state="overdue"]{--kasturi-square-color:var(--color-error);background:linear-gradient(to top,var(--kasturi-square-color) var(--kasturi-square-share),var(--color-error-muted) var(--kasturi-square-share))}
+.kasturi-state-square[data-state="next"]{--kasturi-square-color:var(--color-accent)}
+.kasturi-state-square[data-state="later"]{border-width:1px}
+.kasturi-state-square[data-state="written-off"]{--kasturi-square-color:var(--color-error);background:repeating-linear-gradient(135deg,var(--kasturi-square-color) 0 2px,transparent 2px 5px)}
+.kasturi-state-square[data-state="rescheduled"]{border-style:dashed}
+.kasturi-state-square[data-active]{outline:2px solid var(--color-text-primary);outline-offset:2px}
+/* Instalment rail: the squares and month names sit under their columns. */
+.kasturi-instalment-rail{container-type:inline-size}
+.kasturi-instalment-rail-row{display:flex;margin-block-start:var(--spacing-2)}
+/* Month names: short, or the first letter when the rail is narrow. */
+.kasturi-instalment-rail-months > span > :last-child{display:none}
+@container (max-width: 640px){
+  .kasturi-instalment-rail-months > span > :first-child{display:none}
+  .kasturi-instalment-rail-months > span > :last-child{display:inline}
+}
+.kasturi-instalment-rail-row > span{flex:1;display:flex;justify-content:center;white-space:nowrap;min-width:0}
+/* Instalment year grid: 12 month columns; in a narrow column (a phone) the squares shrink and each year's counts go under its row. */
+.kasturi-year-grid-box{container-type:inline-size}
+.kasturi-year-grid{position:relative;display:grid;grid-template-columns:44px repeat(12,minmax(30px,48px)) minmax(0,1fr);column-gap:4px;row-gap:10px;align-items:start;border-radius:var(--radius-inner)}
+.kasturi-year-grid:focus-visible{outline:var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);outline-offset:var(--focus-outline-offset)}
+.kasturi-year-grid-month{text-align:center;white-space:nowrap}
+/* The short month name, or its first letter when the columns are narrow. */
+.kasturi-year-grid-month > :last-child{display:none}
+.kasturi-year-grid-row{display:contents}
+.kasturi-year-grid-year{line-height:22px;font-variant-numeric:tabular-nums}
+.kasturi-year-grid-cell{display:flex;flex-direction:column;align-items:center;gap:3px}
+.kasturi-year-grid-slot{position:relative;display:flex}
+.kasturi-year-grid-slot > .kasturi-chart-card{position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:-8px;z-index:var(--kasturi-z-tooltip);inline-size:240px}
+.kasturi-year-grid-sum{line-height:22px;padding-inline-start:var(--spacing-3);white-space:nowrap}
+@container (max-width:640px){
+  .kasturi-year-grid{grid-template-columns:36px repeat(12,minmax(0,1fr));column-gap:2px;row-gap:6px}
+  .kasturi-year-grid > span:nth-child(14),.kasturi-year-grid-month > :first-child{display:none}
+  .kasturi-year-grid-month > :last-child{display:inline}
+  .kasturi-year-grid-sum{grid-column:2 / -1;padding-inline-start:0;line-height:inherit;white-space:normal;margin-block-end:var(--spacing-2)}
+  .kasturi-year-grid .kasturi-state-square{--kasturi-square-size:16px!important}
+}
